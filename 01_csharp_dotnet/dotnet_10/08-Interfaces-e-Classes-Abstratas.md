@@ -1,16 +1,52 @@
 # Capítulo 8 — Interfaces e Classes Abstratas
 
+> 🧭 **Navegação:** [⬅ Anterior](07-Modificadores-e-Static.md) · [📚 Índice](00-Index.md) · [Próximo ➡](09-Fundamentos-de-API-e-HTTP.md)
+> <br>Anterior: _Capítulo 7 — Modificadores de Acesso e static_
+> <br>Próximo: _Capítulo 9 — Fundamentos de API e HTTP_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [8.1 O que é uma Interface?](#81-o-que-é-uma-interface)
+  - [8.1.1 Sintaxe](#811-sintaxe)
+  - [8.1.2 Implementando uma interface](#812-implementando-uma-interface)
+  - [8.1.3 Por que isso é poderoso?](#813-por-que-isso-é-poderoso)
+- [8.2 Características das interfaces](#82-características-das-interfaces)
+- [8.3 Casos de uso reais de interfaces](#83-casos-de-uso-reais-de-interfaces)
+  - [8.3.1 1. Definir um serviço (muito comum em backend)](#831-1-definir-um-serviço-muito-comum-em-backend)
+  - [8.3.2 2. Permitir várias implementações](#832-2-permitir-várias-implementações)
+- [8.4 O que é uma Classe Abstrata?](#84-o-que-é-uma-classe-abstrata)
+  - [8.4.1 Pontos importantes (memorize)](#841-pontos-importantes-memorize)
+  - [8.4.2 Sintaxe](#842-sintaxe)
+  - [8.4.3 Tentando instanciar](#843-tentando-instanciar)
+  - [8.4.4 Implementando classes filhas](#844-implementando-classes-filhas)
+  - [8.4.5 Uso](#845-uso)
+- [8.5 Diferenças: Interface vs. Classe Abstrata](#85-diferenças-interface-vs-classe-abstrata)
+- [8.6 Quando usar Interface vs. Classe Abstrata](#86-quando-usar-interface-vs-classe-abstrata)
+  - [8.6.1 Use **Interface** quando:](#861-use-interface-quando)
+  - [8.6.2 Use **Classe Abstrata** quando:](#862-use-classe-abstrata-quando)
+  - [8.6.3 Regra prática rápida](#863-regra-prática-rápida)
+- [8.7 Combinando os dois](#87-combinando-os-dois)
+- [8.8 Dica de produtividade: `Ctrl + .`](#88-dica-de-produtividade-ctrl--)
+- [8.9 Exemplo aplicado a Backend](#89-exemplo-aplicado-a-backend)
+- [8.10 Resumo do capítulo](#810-resumo-do-capítulo)
+- [8.11 Exercícios](#811-exercícios)
+
+
 > Os dois recursos mais usados em código profissional para **abstração**. Saber qual usar em cada situação separa o iniciante do programador maduro.
 
 ---
 
 ## 8.1 O que é uma Interface?
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **Uma interface é um contrato.** Ela define **o que** uma classe deve fazer, **sem dizer como**.
 
 Pense em uma **tomada elétrica**. A tomada é um "contrato": qualquer aparelho que tenha o **plugue compatível** funciona. A tomada não se importa se é uma TV, um liquidificador ou um carregador — só importa que respeite o contrato.
 
-### Sintaxe
+### 8.1.1 Sintaxe
 
 ```csharp
 public interface IFormaGeometrica
@@ -22,7 +58,7 @@ public interface IFormaGeometrica
 
 > **Convenção em C#:** nomes de interface começam com **`I` maiúsculo** (`IUsuario`, `IServico`, `IRepositorio`).
 
-### Implementando uma interface
+### 8.1.2 Implementando uma interface
 
 Quando uma classe **implementa** uma interface, ela é **obrigada** a fornecer todos os métodos do contrato:
 
@@ -45,7 +81,7 @@ public class Circulo : IFormaGeometrica
 }
 ```
 
-### Por que isso é poderoso?
+### 8.1.3 Por que isso é poderoso?
 
 ```csharp
 List<IFormaGeometrica> formas = new List<IFormaGeometrica>
@@ -68,6 +104,8 @@ A lista **não sabe nem se importa** se é retângulo ou círculo. Ela trabalha 
 
 ## 8.2 Características das interfaces
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Não podem ser instanciadas**: `new IFormaGeometrica()` é erro.
 - Tradicionalmente **só declaram membros, sem implementação**. (A partir do C# 8 é possível ter implementação padrão, mas é raro usar.)
 - Uma classe pode implementar **várias interfaces** (separadas por vírgula):
@@ -87,7 +125,9 @@ public class Pato : INadador, IVoador, ICantor
 
 ## 8.3 Casos de uso reais de interfaces
 
-### 1. Definir um serviço (muito comum em backend)
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 8.3.1 1. Definir um serviço (muito comum em backend)
 
 ```csharp
 public interface IEmailService
@@ -114,7 +154,7 @@ public class EmailServiceFake : IEmailService
 
 Em **produção** você usa `EmailServiceSendGrid`. Em **testes**, usa `EmailServiceFake`. **Sem mudar uma linha do código que envia o e-mail.**
 
-### 2. Permitir várias implementações
+### 8.3.2 2. Permitir várias implementações
 
 ```csharp
 public interface IRepositorioUsuario
@@ -130,15 +170,17 @@ public interface IRepositorioUsuario
 
 ## 8.4 O que é uma Classe Abstrata?
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **Uma classe abstrata é um "modelo base" para outras classes.** Ela pode ter código pronto, mas **não pode ser instanciada diretamente**.
 
-### Pontos importantes (memorize)
+### 8.4.1 Pontos importantes (memorize)
 
 > **Pontos de ouro:**
 > - Uma classe abstrata é um **modelo/base** para classes concretas, mas **não pode ser instanciada**.
 > - Ela pode ter **métodos com implementação E métodos sem implementação**.
 
-### Sintaxe
+### 8.4.2 Sintaxe
 
 ```csharp
 public abstract class Animal
@@ -156,13 +198,13 @@ public abstract class Animal
 }
 ```
 
-### Tentando instanciar
+### 8.4.3 Tentando instanciar
 
 ```csharp
 Animal a = new Animal(); // ❌ ERRO! Não pode.
 ```
 
-### Implementando classes filhas
+### 8.4.4 Implementando classes filhas
 
 ```csharp
 public class Cachorro : Animal
@@ -184,7 +226,7 @@ public class Vaca : Animal
 
 A filha **deve** sobrescrever (`override`) os métodos abstratos. Ela **herda** os concretos.
 
-### Uso
+### 8.4.5 Uso
 
 ```csharp
 Cachorro rex = new Cachorro { Nome = "Rex" };
@@ -198,6 +240,8 @@ a.EmitirSom();     // chama o do cachorro
 ---
 
 ## 8.5 Diferenças: Interface vs. Classe Abstrata
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 | Característica | Interface | Classe Abstrata |
 |---|---|---|
@@ -213,7 +257,9 @@ a.EmitirSom();     // chama o do cachorro
 
 ## 8.6 Quando usar Interface vs. Classe Abstrata
 
-### Use **Interface** quando:
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 8.6.1 Use **Interface** quando:
 
 - Você quer definir **um contrato puro**: "se você é X, você deve fazer A, B e C".
 - As classes que vão implementar **não têm relação hierárquica** entre si.
@@ -222,7 +268,7 @@ a.EmitirSom();     // chama o do cachorro
 
 **Exemplo:** `IComparable`, `IDisposable`, `IEnumerable`. São contratos genéricos que classes muito diferentes podem implementar.
 
-### Use **Classe Abstrata** quando:
+### 8.6.2 Use **Classe Abstrata** quando:
 
 - As classes filhas **compartilham código** que faz sentido ficar na base.
 - Há uma relação clara de **"é um/uma"** entre as classes.
@@ -231,7 +277,7 @@ a.EmitirSom();     // chama o do cachorro
 
 **Exemplo:** `Stream` no .NET. Todas as classes que leem/escrevem dados (`FileStream`, `MemoryStream`) compartilham métodos como `Read`, `Write`, `Close`.
 
-### Regra prática rápida
+### 8.6.3 Regra prática rápida
 
 > 🎯 **Em dúvida? Comece com interface.**
 >
@@ -240,6 +286,8 @@ a.EmitirSom();     // chama o do cachorro
 ---
 
 ## 8.7 Combinando os dois
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Muitos projetos profissionais usam **ambos juntos**:
 
@@ -275,6 +323,8 @@ A **interface** define o contrato; a **classe abstrata** dá uma implementação
 
 ## 8.8 Dica de produtividade: `Ctrl + .`
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **Ponto de ouro do user (memorize):**
 > O atalho **`Ctrl + .`** (Control + ponto) abre o menu de **ações rápidas, sugestões e ajustes de código** no VS Code e no Visual Studio.
 
@@ -304,6 +354,8 @@ Funciona também para:
 ---
 
 ## 8.9 Exemplo aplicado a Backend
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Em uma API real, é assim que organizamos o código:
 
@@ -348,6 +400,8 @@ Por que isso é genial? Veremos no **Capítulo 11** quando falarmos de **injeç�
 
 ## 8.10 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Interface** = contrato puro. Diz **o que**, não diz **como**.
 - **Classe abstrata** = base parcial. Diz **o que** e às vezes **como**, mas não pode ser instanciada.
 - Interfaces aceitam **implementação múltipla**; classes abstratas, **uma só** (herança).
@@ -358,6 +412,8 @@ Por que isso é genial? Veremos no **Capítulo 11** quando falarmos de **injeç�
 
 ## 8.11 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie a interface `IPagamento` com método `Processar(double valor)`. Implemente em `PagamentoCartao`, `PagamentoPix` e `PagamentoBoleto`.
 2. Crie uma classe abstrata `Veiculo` com método abstrato `Acelerar()` e método concreto `Frear()`. Crie `Carro` e `Moto` herdeiros.
 3. Crie uma interface `IComparavel<T>` com método `Comparar(T outro)` e implemente em uma classe `Produto` (compara por preço).
@@ -366,8 +422,13 @@ Por que isso é genial? Veremos no **Capítulo 11** quando falarmos de **injeç�
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 9 — Fundamentos de API e HTTP](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/09-Fundamentos-de-API-e-HTTP.md))
+➡️ **Próximo capítulo:**[Capítulo 9 — Fundamentos de API e HTTP](09-Fundamentos-de-API-e-HTTP.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](07-Modificadores-e-Static.md) · [📚 Índice](00-Index.md) · [Próximo ➡](09-Fundamentos-de-API-e-HTTP.md)
+> <br>Anterior: _Capítulo 7 — Modificadores de Acesso e static_
+> <br>Próximo: _Capítulo 9 — Fundamentos de API e HTTP_

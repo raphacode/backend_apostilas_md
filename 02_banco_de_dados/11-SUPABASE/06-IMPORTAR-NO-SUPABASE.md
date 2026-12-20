@@ -6,14 +6,29 @@ modulo: 11
 ordem: 6
 ---
 
-# 📥 Importar o `padaria.sql` no Supabase
+# 11.6 📥 Importar o `padaria.sql` no Supabase
+
+> 🧭 **Navegação:** [⬅ Anterior](05-EXPORTAR-BANCO-LOCAL.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](07-CONFERIR-MIGRACAO.md)
+> <br>Anterior: _11.5 📤 Exportar o banco local_
+> <br>Próximo: _11.7 ✅ Conferir a migração_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [11.6.1 Passo a passo](#1161-passo-a-passo)
+- [11.6.2 Avisos que podem aparecer](#1162-avisos-que-podem-aparecer)
+- [11.6.3 Para repetir do zero](#1163-para-repetir-do-zero)
+
 
 Você vai abrir o arquivo dentro do **Query Tool do Supabase** e executar. Nada de copiar e colar.
 
 > [!CAUTION] Confira o banco antes de executar
 > Olhe o **título da aba** do Query Tool. Ele deve mostrar `postgres/postgres.<ID>@Supabase`. Se aparecer `padaria-b-max`, você abriu o Query Tool do banco **local**. Feche e abra no lugar certo. Esse é o mesmo cuidado de [[03-QUERY-TOOL-SEGURANCA]].
 
-## Passo a passo
+## 11.6.1 Passo a passo
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 1. Na árvore, vá em **Supabase → Databases → postgres**.
 2. Clique com o **botão direito** em `postgres` → **Query Tool**.
@@ -36,14 +51,18 @@ flowchart LR
 > [!NOTE] Linhas `\restrict`
 > O `pg_dump` de versões recentes pode gerar linhas `\restrict` e `\unrestrict`. Elas são comandos do `psql`, não SQL, então o Query Tool não as entende.
 
-## Avisos que podem aparecer
+## 11.6.2 Avisos que podem aparecer
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 | Aviso | O que significa |
 |---|---|
 | `already exists` em algum objeto | Aviso, pode seguir |
 | Erro em `CREATE TABLE` ou `INSERT` | Pare e chame o professor |
 
-## Para repetir do zero
+## 11.6.3 Para repetir do zero
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Se precisar rodar de novo, apague só as tabelas da Padaria antes:
 
@@ -55,3 +74,9 @@ DROP TABLE IF EXISTS itens_pedido, pedidos, produtos, clientes CASCADE;
 > Confirme que você está no **Supabase** e no **seu** projeto. Reveja o [[01-CHECKLIST-SEGURANCA]] antes de qualquer `DROP`.
 
 Próximo: [[07-CONFERIR-MIGRACAO]]
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](05-EXPORTAR-BANCO-LOCAL.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](07-CONFERIR-MIGRACAO.md)
+> <br>Anterior: _11.5 📤 Exportar o banco local_
+> <br>Próximo: _11.7 ✅ Conferir a migração_

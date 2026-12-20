@@ -1,4 +1,15 @@
-# Popular a Padaria
+# 8.3 Popular a Padaria
+
+> 🧭 **Navegação:** [⬅ Anterior](02-CRIAR-BANCO-PADARIA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](04-JOINS-PADARIA.md)
+> <br>Anterior: _8.2 Criar o database e as tabelas da Padaria_
+> <br>Próximo: _8.4 JOINs da Padaria_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [8.3.1 Conferência](#831-conferência)
+
 
 ```sql
 BEGIN;
@@ -91,7 +102,9 @@ INSERT INTO itens_pedido (
 COMMIT;
 ```
 
-## Conferência
+## 8.3.1 Conferência
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     (SELECT COUNT(*) FROM clientes) AS clientes,
@@ -102,3 +115,9 @@ SELECT
     (SELECT COUNT(*) FROM fornecedores) AS fornecedores,
     (SELECT COUNT(*) FROM produto_fornecedor) AS produto_fornecedor;
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](02-CRIAR-BANCO-PADARIA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](04-JOINS-PADARIA.md)
+> <br>Anterior: _8.2 Criar o database e as tabelas da Padaria_
+> <br>Próximo: _8.4 JOINs da Padaria_

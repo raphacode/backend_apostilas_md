@@ -1,10 +1,45 @@
 # Capítulo 10 — Construindo uma API REST com ASP.NET Core
 
+> 🧭 **Navegação:** [⬅ Anterior](09-Fundamentos-de-API-e-HTTP.md) · [📚 Índice](00-Index.md) · [Próximo ➡](11-Arquitetura-Controllers-Services-DTOs-Models.md)
+> <br>Anterior: _Capítulo 9 — Fundamentos de API e HTTP_
+> <br>Próximo: _Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [10.1 O que é ASP.NET Core?](#101-o-que-é-aspnet-core)
+- [10.2 Criando o primeiro projeto](#102-criando-o-primeiro-projeto)
+- [10.3 Estrutura inicial do projeto](#103-estrutura-inicial-do-projeto)
+- [10.4 Entendendo o `Program.cs`](#104-entendendo-o-programcs)
+- [10.5 Criando o primeiro Controller](#105-criando-o-primeiro-controller)
+  - [10.5.1 Passo 1 — Criar a model](#1051-passo-1--criar-a-model)
+  - [10.5.2 Passo 2 — Criar o Controller](#1052-passo-2--criar-o-controller)
+  - [10.5.3 Passo 3 — Rodar e testar](#1053-passo-3--rodar-e-testar)
+- [10.6 Anatomia do Controller](#106-anatomia-do-controller)
+  - [10.6.1 Atributos da classe](#1061-atributos-da-classe)
+  - [10.6.2 Atributos dos métodos](#1062-atributos-dos-métodos)
+  - [10.6.3 Tipos de retorno](#1063-tipos-de-retorno)
+  - [10.6.4 Métodos auxiliares de status](#1064-métodos-auxiliares-de-status)
+- [10.7 Recebendo dados de diferentes lugares](#107-recebendo-dados-de-diferentes-lugares)
+- [10.8 Validação automática](#108-validação-automática)
+  - [10.8.1 Validações comuns](#1081-validações-comuns)
+- [10.9 Testando com Swagger UI](#109-testando-com-swagger-ui)
+- [10.10 Configurações: `appsettings.json`](#1010-configurações-appsettingsjson)
+- [10.11 CORS — permitir chamadas do frontend](#1011-cors--permitir-chamadas-do-frontend)
+- [10.12 Exemplo: Adicionando logs](#1012-exemplo-adicionando-logs)
+- [10.13 O ciclo de vida de uma requisição](#1013-o-ciclo-de-vida-de-uma-requisição)
+- [10.14 Resumo do capítulo](#1014-resumo-do-capítulo)
+- [10.15 Exercícios](#1015-exercícios)
+
+
 > Hora de pôr a mão na massa! Vamos criar uma API completa, do zero, e entender cada peça.
 
 ---
 
 ## 10.1 O que é ASP.NET Core?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 **ASP.NET Core** é o framework do .NET para construir **aplicações web e APIs**. Ele:
 
@@ -16,6 +51,8 @@
 ---
 
 ## 10.2 Criando o primeiro projeto
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 No terminal, em uma pasta nova:
 
@@ -45,6 +82,8 @@ No .NET 10, o template gera o documento OpenAPI em JSON. Com a configuração do
 
 ## 10.3 Estrutura inicial do projeto
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```
 MinhaApi/
 ├── Controllers/
@@ -69,6 +108,8 @@ MinhaApi/
 ---
 
 ## 10.4 Entendendo o `Program.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Abra `Program.cs`. Em projetos modernos, ele é enxuto: primeiro registramos os serviços; depois ligamos o pipeline HTTP.
 
@@ -115,9 +156,11 @@ Repare na separação:
 
 ## 10.5 Criando o primeiro Controller
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Vamos apagar `WeatherForecastController.cs` e `WeatherForecast.cs` e criar nosso próprio recurso: **Produtos**.
 
-### Passo 1 — Criar a model
+### 10.5.1 Passo 1 — Criar a model
 
 Crie a pasta `Models/` e um arquivo `Produto.cs`:
 
@@ -132,7 +175,7 @@ public class Produto
 }
 ```
 
-### Passo 2 — Criar o Controller
+### 10.5.2 Passo 2 — Criar o Controller
 
 Em `Controllers/`, crie `ProdutosController.cs`:
 
@@ -206,7 +249,7 @@ public class ProdutosController : ControllerBase
 }
 ```
 
-### Passo 3 — Rodar e testar
+### 10.5.3 Passo 3 — Rodar e testar
 
 ```bash
 dotnet run
@@ -220,9 +263,11 @@ Se quiser conferir o contrato bruto da API, acesse também <https://localhost:50
 
 ## 10.6 Anatomia do Controller
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Vamos entender cada peça.
 
-### Atributos da classe
+### 10.6.1 Atributos da classe
 
 ```csharp
 [ApiController]
@@ -236,7 +281,7 @@ public class ProdutosController : ControllerBase
 | `[Route("api/[controller]")]` | Define o **prefixo** das rotas. `[controller]` é substituído pelo nome da classe sem "Controller" → `produtos`. |
 | Herda de `ControllerBase` | Classe base que dá métodos como `Ok()`, `NotFound()`, `BadRequest()`. |
 
-### Atributos dos métodos
+### 10.6.2 Atributos dos métodos
 
 ```csharp
 [HttpGet]            // GET /api/produtos
@@ -248,7 +293,7 @@ public class ProdutosController : ControllerBase
 
 `{id}` é um **parâmetro de rota** que vira parâmetro do método.
 
-### Tipos de retorno
+### 10.6.3 Tipos de retorno
 
 | Retorno | Quando usar |
 |---|---|
@@ -256,7 +301,7 @@ public class ProdutosController : ControllerBase
 | `ActionResult<T>` | Quando você precisa retornar **dados ou um status code** específico. |
 | `IActionResult` | Quando você só quer retornar um status code (sem dados). |
 
-### Métodos auxiliares de status
+### 10.6.4 Métodos auxiliares de status
 
 ```csharp
 return Ok(produto);                // 200
@@ -272,6 +317,8 @@ return Conflict("mensagem");       // 409
 ---
 
 ## 10.7 Recebendo dados de diferentes lugares
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ASP.NET Core faz **bind automático** dos parâmetros, mas você pode ser explícito:
 
@@ -302,6 +349,8 @@ Em geral, com `[ApiController]`, o framework **deduz**:
 
 ## 10.8 Validação automática
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Com **Data Annotations**, você pode validar models facilmente:
 
 ```csharp
@@ -322,7 +371,7 @@ public class Produto
 
 Se vier inválido, a API responde automaticamente com **400 Bad Request** e um JSON detalhando os erros. **Sem você escrever uma linha de código de validação.**
 
-### Validações comuns
+### 10.8.1 Validações comuns
 
 | Atributo | Função |
 |---|---|
@@ -337,6 +386,8 @@ Se vier inválido, a API responde automaticamente com **400 Bad Request** e um J
 
 ## 10.9 Testando com Swagger UI
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 O Swagger UI é uma página interativa que **lê o documento OpenAPI** gerado a partir dos seus controllers e monta uma UI de testes automática.
 
 Ao rodar `dotnet run`, abra `https://localhost:PORTA/swagger`:
@@ -350,6 +401,8 @@ Excelente para desenvolver e documentar sem precisar de Postman.
 ---
 
 ## 10.10 Configurações: `appsettings.json`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Aqui ficam coisas que **mudam por ambiente** (string de conexão, chaves de API, URLs externas):
 
@@ -395,6 +448,8 @@ public class MeuController : ControllerBase
 
 ## 10.11 CORS — permitir chamadas do frontend
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Por padrão, navegadores bloqueiam chamadas entre domínios diferentes. Para permitir que seu frontend (rodando em outro endereço) chame sua API:
 
 ```csharp
@@ -415,6 +470,8 @@ app.UseCors("Frontend");
 ---
 
 ## 10.12 Exemplo: Adicionando logs
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ASP.NET Core já vem com sistema de log. Receba via injeção:
 
@@ -443,6 +500,8 @@ Verá os logs no terminal.
 
 ## 10.13 O ciclo de vida de uma requisição
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Quando alguém faz `GET /api/produtos/1`:
 
 1. ASP.NET Core recebe a requisição HTTP.
@@ -460,6 +519,8 @@ Isso tudo acontece em **milissegundos**.
 
 ## 10.14 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - Criamos uma API com `dotnet new webapi`.
 - Vimos a estrutura: `Program.cs`, controllers, models, configs.
 - Construímos um CRUD completo com 5 endpoints.
@@ -472,6 +533,8 @@ Isso tudo acontece em **milissegundos**.
 
 ## 10.15 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie um controller `ClientesController` com CRUD completo (model `Cliente` com `Id`, `Nome`, `Email`).
 2. Adicione validação no `Cliente`: nome obrigatório, e-mail obrigatório e válido.
 3. Adicione um endpoint extra: `GET /api/clientes/buscar?nome=...` (filtra por nome).
@@ -480,8 +543,13 @@ Isso tudo acontece em **milissegundos**.
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/11-Arquitetura-Controllers-Services-DTOs-Models.md))
+➡️ **Próximo capítulo:**[Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models](11-Arquitetura-Controllers-Services-DTOs-Models.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](09-Fundamentos-de-API-e-HTTP.md) · [📚 Índice](00-Index.md) · [Próximo ➡](11-Arquitetura-Controllers-Services-DTOs-Models.md)
+> <br>Anterior: _Capítulo 9 — Fundamentos de API e HTTP_
+> <br>Próximo: _Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models_

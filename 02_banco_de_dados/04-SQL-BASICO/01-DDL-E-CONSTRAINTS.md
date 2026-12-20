@@ -1,6 +1,20 @@
-# DDL e Constraints
+# 4.1 DDL e Constraints
 
-## DDL
+> 🧭 **Navegação:** [⬅ Anterior](../03-MODELAGEM/05-NORMALIZACAO.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](02-INSERT-INTO.md)
+> <br>Anterior: _3.5 Normalização — visão prática_
+> <br>Próximo: _4.2 INSERT INTO_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [4.1.1 DDL](#411-ddl)
+- [4.1.2 Constraints](#412-constraints)
+
+
+## 4.1.1 DDL
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 Comandos de estrutura:
 
 ```sql
@@ -11,7 +25,9 @@ DROP TABLE
 TRUNCATE TABLE
 ```
 
-## Constraints
+## 4.1.2 Constraints
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 ### `NOT NULL`
 ```sql
@@ -44,3 +60,9 @@ id_produto BIGSERIAL PRIMARY KEY
 ```sql
 id_cliente BIGINT REFERENCES clientes(id_cliente)
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](../03-MODELAGEM/05-NORMALIZACAO.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](02-INSERT-INTO.md)
+> <br>Anterior: _3.5 Normalização — visão prática_
+> <br>Próximo: _4.2 INSERT INTO_

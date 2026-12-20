@@ -1,10 +1,57 @@
 # Capítulo 6 — Orientação a Objetos (Completo)
 
+> 🧭 **Navegação:** [⬅ Anterior](05-Colecoes-Array-List-IEnumerable.md) · [📚 Índice](00-Index.md) · [Próximo ➡](07-Modificadores-e-Static.md)
+> <br>Anterior: _Capítulo 5 — Coleções: Arrays, List e IEnumerable_
+> <br>Próximo: _Capítulo 7 — Modificadores de Acesso e static_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [6.1 O que é Orientação a Objetos?](#61-o-que-é-orientação-a-objetos)
+  - [6.1.1 Vantagens da OO](#611-vantagens-da-oo)
+- [6.2 Classes e Objetos](#62-classes-e-objetos)
+  - [6.2.1 Classe = molde / planta](#621-classe--molde--planta)
+  - [6.2.2 Objeto = instância / casa construída](#622-objeto--instância--casa-construída)
+  - [6.2.3 Exemplo](#623-exemplo)
+- [6.3 Atributos (campos e propriedades)](#63-atributos-campos-e-propriedades)
+  - [6.3.1 Campos (fields)](#631-campos-fields)
+  - [6.3.2 Propriedades (properties) — o jeito "C#"](#632-propriedades-properties--o-jeito-c)
+  - [6.3.3 Por que propriedades em vez de campos?](#633-por-que-propriedades-em-vez-de-campos)
+  - [6.3.4 Propriedade só de leitura](#634-propriedade-só-de-leitura)
+- [6.4 Métodos](#64-métodos)
+  - [6.4.1 `this`](#641-this)
+- [6.5 Construtores](#65-construtores)
+  - [6.5.1 Regras de construtores](#651-regras-de-construtores)
+- [6.6 Encapsulamento](#66-encapsulamento)
+  - [6.6.1 Analogia](#661-analogia)
+  - [6.6.2 Em código](#662-em-código)
+- [6.7 Herança](#67-herança)
+  - [6.7.1 Quando faz sentido?](#671-quando-faz-sentido)
+  - [6.7.2 Sintaxe](#672-sintaxe)
+  - [6.7.3 Vocabulário](#673-vocabulário)
+  - [6.7.4 Construtor com herança](#674-construtor-com-herança)
+  - [6.7.5 Cuidado com herança](#675-cuidado-com-herança)
+- [6.8 Polimorfismo](#68-polimorfismo)
+  - [6.8.1 Sobrescrita de métodos (`virtual` / `override`)](#681-sobrescrita-de-métodos-virtual--override)
+  - [6.8.2 Onde está a mágica?](#682-onde-está-a-mágica)
+  - [6.8.3 Por que isso é genial?](#683-por-que-isso-é-genial)
+- [6.9 Abstração](#69-abstração)
+  - [6.9.1 Em código](#691-em-código)
+  - [6.9.2 Em uma frase](#692-em-uma-frase)
+- [6.10 Os 4 pilares da OO (revisão visual)](#610-os-4-pilares-da-oo-revisão-visual)
+- [6.11 Exemplo completo](#611-exemplo-completo)
+- [6.12 Resumo do capítulo](#612-resumo-do-capítulo)
+- [6.13 Exercícios](#613-exercícios)
+
+
 > "Programar é modelar a realidade." Orientação a Objetos (OO) é a forma mais usada no mundo de **organizar essa modelagem**. Este capítulo é o coração da apostila — leia com calma, releia se precisar.
 
 ---
 
 ## 6.1 O que é Orientação a Objetos?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Imagine que você quer criar um sistema para uma **escola**. Nesse sistema existem:
 
@@ -16,7 +63,7 @@ Cada um deles tem **dados** (atributos) e **comportamentos** (ações). Aluno **
 
 A **Orientação a Objetos** é uma forma de programar onde a gente **modela esses elementos do mundo real como "objetos"** dentro do código, com seus dados e comportamentos juntos, em **classes**.
 
-### Vantagens da OO
+### 6.1.1 Vantagens da OO
 
 - **Organização**: cada coisa tem seu lugar.
 - **Reutilização**: você cria uma classe e usa em vários lugares.
@@ -27,15 +74,17 @@ A **Orientação a Objetos** é uma forma de programar onde a gente **modela ess
 
 ## 6.2 Classes e Objetos
 
-### Classe = molde / planta
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 6.2.1 Classe = molde / planta
 
 Uma **classe** é uma **definição abstrata**. É como a **planta de uma casa**: descreve o que tem na casa, mas não é a casa em si.
 
-### Objeto = instância / casa construída
+### 6.2.2 Objeto = instância / casa construída
 
 Um **objeto** é uma **instância** dessa classe. É a **casa real**, construída a partir da planta.
 
-### Exemplo
+### 6.2.3 Exemplo
 
 ```csharp
 public class Aluno
@@ -74,9 +123,11 @@ joao.Estudar(); // "João está estudando."
 
 ## 6.3 Atributos (campos e propriedades)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **Atributos** são os **dados** que um objeto guarda.
 
-### Campos (fields)
+### 6.3.1 Campos (fields)
 
 Forma simples e direta:
 
@@ -88,7 +139,7 @@ public class Aluno
 }
 ```
 
-### Propriedades (properties) — o jeito "C#"
+### 6.3.2 Propriedades (properties) — o jeito "C#"
 
 Em C#, é **muito mais comum** usar **propriedades** em vez de campos públicos. Propriedades parecem campos, mas permitem **controlar leitura e escrita**:
 
@@ -112,7 +163,7 @@ maria.Nome = "Maria";        // chama o set
 Console.WriteLine(maria.Nome); // chama o get
 ```
 
-### Por que propriedades em vez de campos?
+### 6.3.3 Por que propriedades em vez de campos?
 
 Porque você pode **adicionar lógica** depois, sem quebrar quem usa a classe:
 
@@ -136,7 +187,7 @@ public class Aluno
 
 Agora a classe **valida** o nome ao definir.
 
-### Propriedade só de leitura
+### 6.3.4 Propriedade só de leitura
 
 ```csharp
 public string Codigo { get; }
@@ -147,6 +198,8 @@ Só pode ser definida no construtor. Depois, ninguém modifica.
 ---
 
 ## 6.4 Métodos
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 **Métodos** são os **comportamentos** do objeto.
 
@@ -188,7 +241,7 @@ Console.WriteLine(aluno.EstaAprovado());    // true
 
 > A sintaxe `new Aluno { Nome = "Maria" }` é o **inicializador de objeto** — atribui propriedades já na criação.
 
-### `this`
+### 6.4.1 `this`
 
 Dentro de um método ou propriedade, `this` significa "**este objeto**". Útil quando há ambiguidade:
 
@@ -207,6 +260,8 @@ public class Aluno
 ---
 
 ## 6.5 Construtores
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 **Construtor** é um método especial que executa **quando o objeto é criado** (no `new`). Serve para inicializar o objeto.
 
@@ -228,7 +283,7 @@ public class Aluno
 Aluno maria = new Aluno("Maria", 20);
 ```
 
-### Regras de construtores
+### 6.5.1 Regras de construtores
 
 - Tem o **mesmo nome da classe**.
 - **Não tem tipo de retorno** (nem `void`).
@@ -250,15 +305,17 @@ Se você **não declarar nenhum** construtor, o C# cria automaticamente um const
 
 ## 6.6 Encapsulamento
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **Encapsulamento** é o pilar mais importante da OO. Significa: **esconder os detalhes internos** e **expor apenas o necessário**.
 
-### Analogia
+### 6.6.1 Analogia
 
 Pense num **carro**. Você usa o **volante**, o **acelerador** e o **freio** (a "interface" do carro). Você **não precisa saber** como funciona o motor, a injeção eletrônica, o ABS. Tudo isso está **encapsulado**.
 
 Se a Volkswagen mudar o motor amanhã, **você dirige igual**. Porque o que está exposto (interface) não mudou.
 
-### Em código
+### 6.6.2 Em código
 
 ❌ **Sem encapsulamento** (ruim):
 
@@ -305,9 +362,11 @@ Agora **ninguém consegue colocar saldo inválido**. A classe controla seu próp
 
 ## 6.7 Herança
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **Herança** permite criar uma classe que **herda** características de outra.
 
-### Quando faz sentido?
+### 6.7.1 Quando faz sentido?
 
 Quando uma classe é **um tipo específico** de outra. Pense em "**é um/uma**":
 
@@ -315,7 +374,7 @@ Quando uma classe é **um tipo específico** de outra. Pense em "**é um/uma**":
 - Carro **é um** Veículo.
 - Gerente **é um** Funcionário.
 
-### Sintaxe
+### 6.7.2 Sintaxe
 
 ```csharp
 public class Animal
@@ -346,12 +405,12 @@ rex.Comer();       // herdado
 rex.Latir();       // próprio
 ```
 
-### Vocabulário
+### 6.7.3 Vocabulário
 
 - **Classe base** (ou **superclasse**): a "pai" — `Animal`.
 - **Classe derivada** (ou **subclasse**): a "filha" — `Cachorro`.
 
-### Construtor com herança
+### 6.7.4 Construtor com herança
 
 A classe filha precisa "**chamar**" o construtor do pai com `base`:
 
@@ -377,7 +436,7 @@ public class Cachorro : Animal
 }
 ```
 
-### Cuidado com herança
+### 6.7.5 Cuidado com herança
 
 Herança é **poderosa, mas perigosa**. Use **só quando for "é um/uma" de verdade**. Se for só "tem um/uma", use **composição** (um atributo do tipo da outra classe).
 
@@ -387,9 +446,11 @@ Herança é **poderosa, mas perigosa**. Use **só quando for "é um/uma" de verd
 
 ## 6.8 Polimorfismo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **Polimorfismo** = "muitas formas". Significa que **o mesmo método pode se comportar de jeitos diferentes** em classes diferentes.
 
-### Sobrescrita de métodos (`virtual` / `override`)
+### 6.8.1 Sobrescrita de métodos (`virtual` / `override`)
 
 Na classe pai, marque o método como `virtual`. Na filha, use `override`:
 
@@ -421,7 +482,7 @@ public class Gato : Animal
 }
 ```
 
-### Onde está a mágica?
+### 6.8.2 Onde está a mágica?
 
 ```csharp
 List<Animal> animais = new List<Animal>
@@ -442,7 +503,7 @@ foreach (Animal animal in animais)
 
 A variável é do tipo `Animal`, mas C# chama o método **certo** de acordo com o objeto real. **Isso é polimorfismo.**
 
-### Por que isso é genial?
+### 6.8.3 Por que isso é genial?
 
 Você pode **adicionar um novo animal** (`Vaca`) sem mexer no código que percorre a lista. **O código fica aberto para extensão e fechado para modificação** (princípio aberto/fechado).
 
@@ -450,9 +511,11 @@ Você pode **adicionar um novo animal** (`Vaca`) sem mexer no código que percor
 
 ## 6.9 Abstração
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **Abstração** é o ato de **focar no essencial e ignorar os detalhes**.
 
-### Em código
+### 6.9.1 Em código
 
 Quando você cria uma classe `Pagamento` com método `Pagar()`, não importa **como** ele paga (cartão? Pix? boleto?). O usuário da classe só se importa **que pague**.
 
@@ -463,13 +526,15 @@ A abstração se manifesta em C# de duas formas principais:
 
 Vamos detalhar ambas no **Capítulo 8**, com calma.
 
-### Em uma frase
+### 6.9.2 Em uma frase
 
 > Abstração = expor **o que** o objeto faz, não **como** ele faz.
 
 ---
 
 ## 6.10 Os 4 pilares da OO (revisão visual)
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 | Pilar | Em uma frase |
 |---|---|
@@ -483,6 +548,8 @@ Decore esses 4. Você vai ouvir falar deles a vida inteira.
 ---
 
 ## 6.11 Exemplo completo
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 public class Funcionario
@@ -553,6 +620,8 @@ foreach (Funcionario f in equipe)
 
 ## 6.12 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Classe** é o molde; **objeto** é a instância concreta.
 - **Atributos** são dados; **métodos** são comportamentos.
 - **Propriedades** são a forma C# de expor atributos com controle.
@@ -566,6 +635,8 @@ foreach (Funcionario f in equipe)
 
 ## 6.13 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie uma classe `Pessoa` com `Nome`, `Idade` e um método `Apresentar()`.
 2. Crie uma classe `ContaBancaria` com encapsulamento adequado: `Saldo` privado, métodos `Depositar`, `Sacar`, `Transferir`.
 3. Crie uma hierarquia: `Veiculo` → `Carro`, `Moto`, `Caminhao`. Cada um com método `Acelerar()` polimórfico.
@@ -574,8 +645,13 @@ foreach (Funcionario f in equipe)
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 7 — Modificadores de Acesso e `static`](3-Apostilas/backend/01_csharp_dotnet/dotnet_8/07-Modificadores-e-Static.md))
+➡️ **Próximo capítulo:**[Capítulo 7 — Modificadores de Acesso e `static`](07-Modificadores-e-Static.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](05-Colecoes-Array-List-IEnumerable.md) · [📚 Índice](00-Index.md) · [Próximo ➡](07-Modificadores-e-Static.md)
+> <br>Anterior: _Capítulo 5 — Coleções: Arrays, List e IEnumerable_
+> <br>Próximo: _Capítulo 7 — Modificadores de Acesso e static_

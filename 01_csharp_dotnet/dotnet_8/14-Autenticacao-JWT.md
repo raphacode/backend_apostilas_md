@@ -1,10 +1,47 @@
 # Capítulo 14 — Autenticação com JWT
 
+> 🧭 **Navegação:** [⬅ Anterior](13-Entity-Framework-Core-e-PostgreSQL.md) · [📚 Índice](00-Index.md) · [Próximo ➡](15-Construindo-Movies-API-Passo-a-Passo.md)
+> <br>Anterior: _Capítulo 13 — Entity Framework Core e PostgreSQL_
+> <br>Próximo: _Capítulo 15 — Construindo a Movies.API Passo a Passo_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [14.1 Autenticação vs. Autorização](#141-autenticação-vs-autorização)
+- [14.2 O problema sem autenticação](#142-o-problema-sem-autenticação)
+- [14.3 O que é JWT?](#143-o-que-é-jwt)
+  - [14.3.1 Anatomia de um JWT](#1431-anatomia-de-um-jwt)
+  - [14.3.2 1. Header](#1432-1-header)
+  - [14.3.3 2. Payload](#1433-2-payload)
+  - [14.3.4 3. Signature](#1434-3-signature)
+  - [14.3.5 Como JWT funciona na prática](#1435-como-jwt-funciona-na-prática)
+  - [14.3.6 Por que JWT é "stateless"?](#1436-por-que-jwt-é-stateless)
+- [14.4 Pacotes NuGet](#144-pacotes-nuget)
+- [14.5 Configurando o JWT no `appsettings.json`](#145-configurando-o-jwt-no-appsettingsjson)
+  - [14.5.1 Classe `JwtSettings` correspondente](#1451-classe-jwtsettings-correspondente)
+- [14.6 Gerador de tokens — `JwtAuthManager`](#146-gerador-de-tokens--jwtauthmanager)
+  - [14.6.1 O que são "claims"?](#1461-o-que-são-claims)
+- [14.7 Configurando o JWT no `Program.cs`](#147-configurando-o-jwt-no-programcs)
+  - [14.7.1 O que cada validação faz?](#1471-o-que-cada-validação-faz)
+- [14.8 Protegendo endpoints com `[Authorize]`](#148-protegendo-endpoints-com-authorize)
+  - [14.8.1 Permitir acesso público em controller protegido](#1481-permitir-acesso-público-em-controller-protegido)
+- [14.9 Endpoint de login](#149-endpoint-de-login)
+- [14.10 Criptografando senhas](#1410-criptografando-senhas)
+- [14.11 Configurando o Swagger para JWT](#1411-configurando-o-swagger-para-jwt)
+- [14.12 Fluxo completo (visual)](#1412-fluxo-completo-visual)
+- [14.13 Boas práticas com JWT](#1413-boas-práticas-com-jwt)
+- [14.14 Resumo do capítulo](#1414-resumo-do-capítulo)
+- [14.15 Exercícios](#1415-exercícios)
+
+
 > "Quem é você? Você pode entrar?" Toda API séria precisa responder essas duas perguntas. JWT é o padrão **mais usado** hoje.
 
 ---
 
 ## 14.1 Autenticação vs. Autorização
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 São **duas coisas diferentes**, mesmo que pareçam parecidas:
 
@@ -19,6 +56,8 @@ Você pode estar autenticado (sabemos que é a Maria) mas não autorizado (Maria
 
 ## 14.2 O problema sem autenticação
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Sem autenticação, qualquer pessoa que conhecer a URL da sua API pode:
 
 - Listar todos os usuários cadastrados.
@@ -31,9 +70,11 @@ Sem autenticação, qualquer pessoa que conhecer a URL da sua API pode:
 
 ## 14.3 O que é JWT?
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **JWT** = **JSON Web Token**. É um **token compacto, autocontido e assinado** que carrega informações sobre o usuário.
 
-### Anatomia de um JWT
+### 14.3.1 Anatomia de um JWT
 
 Um JWT tem **3 partes**, separadas por ponto:
 
@@ -42,13 +83,13 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiSm9obiJ9.SflKxw
 └──── HEADER ────┘.└────── PAYLOAD ──────┘.└────────── SIGNATURE ──────────┘
 ```
 
-### 1. Header
+### 14.3.2 1. Header
 Diz o tipo de token e o algoritmo de assinatura:
 ```json
 { "alg": "HS256", "typ": "JWT" }
 ```
 
-### 2. Payload
+### 14.3.3 2. Payload
 Contém os **claims** — informações sobre o usuário:
 ```json
 {
@@ -58,7 +99,7 @@ Contém os **claims** — informações sobre o usuário:
 }
 ```
 
-### 3. Signature
+### 14.3.4 3. Signature
 Assinatura criptográfica que **garante a integridade** do token:
 ```
 HMAC_SHA256(base64(header) + "." + base64(payload), CHAVE_SECRETA)
@@ -66,7 +107,7 @@ HMAC_SHA256(base64(header) + "." + base64(payload), CHAVE_SECRETA)
 
 > **Em uma frase:** o JWT é um "crachá assinado" — qualquer servidor com a chave secreta pode **verificar** se o crachá é genuíno.
 
-### Como JWT funciona na prática
+### 14.3.5 Como JWT funciona na prática
 
 1. Usuário faz **login** com usuário/senha.
 2. Servidor valida e gera um **JWT** assinado, devolvendo ao cliente.
@@ -77,13 +118,15 @@ HMAC_SHA256(base64(header) + "." + base64(payload), CHAVE_SECRETA)
    ```
 5. Servidor **valida a assinatura** e libera (ou bloqueia) a requisição.
 
-### Por que JWT é "stateless"?
+### 14.3.6 Por que JWT é "stateless"?
 
 Porque o servidor **não precisa guardar sessão**. A informação está **dentro do próprio token**. Isso facilita escalar (vários servidores não precisam compartilhar memória).
 
 ---
 
 ## 14.4 Pacotes NuGet
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```bash
 dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer --version 8.0.10
@@ -94,6 +137,8 @@ dotnet add package System.IdentityModel.Tokens.Jwt --version 8.14.0
 ---
 
 ## 14.5 Configurando o JWT no `appsettings.json`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```json
 {
@@ -115,7 +160,7 @@ dotnet add package System.IdentityModel.Tokens.Jwt --version 8.14.0
 
 > ⚠️ A `Key` precisa ter **pelo menos 32 caracteres** (256 bits) para o algoritmo HS256.
 
-### Classe `JwtSettings` correspondente
+### 14.5.1 Classe `JwtSettings` correspondente
 
 ```csharp
 public class JwtSettings
@@ -130,6 +175,8 @@ public class JwtSettings
 ---
 
 ## 14.6 Gerador de tokens — `JwtAuthManager`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Classe responsável por **criar o token** quando o login é bem-sucedido:
 
@@ -180,7 +227,7 @@ public static class JwtAuthManager
 }
 ```
 
-### O que são "claims"?
+### 14.6.1 O que são "claims"?
 
 **Claims** são **afirmações** sobre o usuário, dentro do token. Você pode incluir qualquer coisa:
 
@@ -196,6 +243,8 @@ Depois, dentro de um Controller protegido, você consegue ler o usuário com `Us
 ---
 
 ## 14.7 Configurando o JWT no `Program.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Aqui ensinamos a aplicação a **validar tokens recebidos**:
 
@@ -241,7 +290,7 @@ app.Run();
 
 > ⚠️ **A ordem importa**: `UseAuthentication` **antes** de `UseAuthorization`. Senão, a autorização nunca encontra o usuário.
 
-### O que cada validação faz?
+### 14.7.1 O que cada validação faz?
 
 | Validação | Verifica |
 |---|---|
@@ -253,6 +302,8 @@ app.Run();
 ---
 
 ## 14.8 Protegendo endpoints com `[Authorize]`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Após configurado, basta adicionar o atributo:
 
@@ -281,7 +332,7 @@ public class ProdutosController : ControllerBase
 }
 ```
 
-### Permitir acesso público em controller protegido
+### 14.8.1 Permitir acesso público em controller protegido
 
 ```csharp
 [Authorize]
@@ -296,6 +347,8 @@ public class UserController : ControllerBase
 ---
 
 ## 14.9 Endpoint de login
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 [ApiController]
@@ -333,6 +386,8 @@ Fluxo:
 
 ## 14.10 Criptografando senhas
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > ⚠️ **NUNCA armazene senhas em texto puro no banco**. Sempre **hasheie**.
 
 Versão didática (SHA-256 + Base64):
@@ -365,6 +420,8 @@ public static class PasswordEncryptor
 ---
 
 ## 14.11 Configurando o Swagger para JWT
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Para que o Swagger permita testar endpoints protegidos:
 
@@ -408,6 +465,8 @@ Agora, no Swagger, aparece um botão **🔒 Authorize** no topo. Cole `Bearer <s
 
 ## 14.12 Fluxo completo (visual)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```
 ┌──────────┐    POST /api/Login                    ┌──────────┐
 │ Cliente  │  ─────────────────────────────────►   │   API    │
@@ -429,6 +488,8 @@ Agora, no Swagger, aparece um botão **🔒 Authorize** no topo. Cole `Bearer <s
 
 ## 14.13 Boas práticas com JWT
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. **HTTPS sempre.** Token interceptado = conta invadida.
 2. **Tempo de vida curto** (15min a 1h). Tokens longos são perigosos.
 3. **Refresh tokens** para sessão longa (assunto avançado).
@@ -441,6 +502,8 @@ Agora, no Swagger, aparece um botão **🔒 Authorize** no topo. Cole `Bearer <s
 
 ## 14.14 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Autenticação** = quem você é. **Autorização** = o que pode fazer.
 - **JWT** é um token assinado contendo dados do usuário (claims).
 - Login → gera token. Requisições seguintes → enviam token no header.
@@ -452,6 +515,8 @@ Agora, no Swagger, aparece um botão **🔒 Authorize** no topo. Cole `Bearer <s
 
 ## 14.15 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie a classe `JwtSettings` e configure no `appsettings.json`.
 2. Implemente `PasswordEncryptor` e teste no console.
 3. Implemente `JwtAuthManager.GenerateToken` e gere um token. Cole em <https://jwt.io> e veja o conteúdo decodificado.
@@ -461,8 +526,13 @@ Agora, no Swagger, aparece um botão **🔒 Authorize** no topo. Cole `Bearer <s
 
 ---
 
-➡️ **Próximo capítulo:** [Capítulo 15 — Construindo a Movies.API passo a passo](3-Apostilas/backend/01_csharp_dotnet/dotnet_8/15-Construindo-Movies-API-Passo-a-Passo.md)
+➡️ **Próximo capítulo:** [Capítulo 15 — Construindo a Movies.API passo a passo](15-Construindo-Movies-API-Passo-a-Passo.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](13-Entity-Framework-Core-e-PostgreSQL.md) · [📚 Índice](00-Index.md) · [Próximo ➡](15-Construindo-Movies-API-Passo-a-Passo.md)
+> <br>Anterior: _Capítulo 13 — Entity Framework Core e PostgreSQL_
+> <br>Próximo: _Capítulo 15 — Construindo a Movies.API Passo a Passo_

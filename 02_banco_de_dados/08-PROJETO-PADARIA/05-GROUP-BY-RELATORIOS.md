@@ -1,6 +1,24 @@
-# Relatórios da Padaria
+# 8.5 Relatórios da Padaria
 
-## Total de cada pedido
+> 🧭 **Navegação:** [⬅ Anterior](04-JOINS-PADARIA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](06-DESAFIOS-PADARIA.md)
+> <br>Anterior: _8.4 JOINs da Padaria_
+> <br>Próximo: _8.6 Desafios da Padaria_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [8.5.1 Total de cada pedido](#851-total-de-cada-pedido)
+- [8.5.2 Pedidos por cliente](#852-pedidos-por-cliente)
+- [8.5.3 Produtos mais vendidos](#853-produtos-mais-vendidos)
+- [8.5.4 Estoque por categoria](#854-estoque-por-categoria)
+- [8.5.5 Clientes com pelo menos 2 pedidos](#855-clientes-com-pelo-menos-2-pedidos)
+- [8.5.6 Menor preço de fornecedor por produto](#856-menor-preço-de-fornecedor-por-produto)
+
+
+## 8.5.1 Total de cada pedido
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     i.id_pedido,
@@ -10,7 +28,9 @@ GROUP BY i.id_pedido
 ORDER BY i.id_pedido;
 ```
 
-## Pedidos por cliente
+## 8.5.2 Pedidos por cliente
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     c.id_cliente,
@@ -25,7 +45,9 @@ GROUP BY
 ORDER BY quantidade_pedidos DESC;
 ```
 
-## Produtos mais vendidos
+## 8.5.3 Produtos mais vendidos
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     p.id_produto,
@@ -40,7 +62,9 @@ GROUP BY
 ORDER BY unidades_vendidas DESC;
 ```
 
-## Estoque por categoria
+## 8.5.4 Estoque por categoria
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     c.nome AS categoria,
@@ -54,7 +78,9 @@ GROUP BY
 ORDER BY estoque_total DESC;
 ```
 
-## Clientes com pelo menos 2 pedidos
+## 8.5.5 Clientes com pelo menos 2 pedidos
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     c.id_cliente,
@@ -69,7 +95,9 @@ GROUP BY
 HAVING COUNT(p.id_pedido) >= 2;
 ```
 
-## Menor preço de fornecedor por produto
+## 8.5.6 Menor preço de fornecedor por produto
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 SELECT
     p.id_produto,
@@ -83,3 +111,9 @@ GROUP BY
     p.nome
 ORDER BY menor_preco_compra;
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](04-JOINS-PADARIA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](06-DESAFIOS-PADARIA.md)
+> <br>Anterior: _8.4 JOINs da Padaria_
+> <br>Próximo: _8.6 Desafios da Padaria_

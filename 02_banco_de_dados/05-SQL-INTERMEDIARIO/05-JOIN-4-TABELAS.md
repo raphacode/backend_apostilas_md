@@ -1,4 +1,16 @@
-# JOIN com quatro tabelas
+# 5.5 JOIN com quatro tabelas
+
+> 🧭 **Navegação:** [⬅ Anterior](04-WHERE-HAVING.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../06-SQL-AVANCADO/01-TRANSACOES.md)
+> <br>Anterior: _5.4 WHERE x HAVING_
+> <br>Próximo: _6.1 Transações_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [5.5.1 Por que pode retornar nada?](#551-por-que-pode-retornar-nada)
+- [5.5.2 Diagnóstico](#552-diagnóstico)
+
 
 Esta consulta percorre o relacionamento completo de uma venda: `pedidos` identifica a compra, `clientes` identifica quem comprou, `itens_pedido` lista os itens e `produtos` fornece o nome e os dados do produto. Cada condição `ON` conecta uma chave estrangeira à chave correspondente da próxima tabela.
 
@@ -33,7 +45,9 @@ O `SELECT` escolhe os dados que serão mostrados. `AS cliente` e `AS produto` de
 
 `ORDER BY p.id_pedido, pr.nome` organiza primeiro os itens pelo pedido e, dentro de cada pedido, pelo nome do produto. A ordenação melhora a leitura do relatório, mas não altera quais linhas foram encontradas.
 
-## Por que pode retornar nada?
+## 5.5.1 Por que pode retornar nada?
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 Porque `INNER JOIN` exige correspondência em todas as tabelas.
 
 Uma linha só chega ao resultado se houver cliente para o pedido, item para o pedido e produto para o item.
@@ -44,7 +58,9 @@ O mesmo pode acontecer com uma chave estrangeira incorreta, com um item apontand
 
 Como há vários `INNER JOIN`, uma falha em qualquer elo interrompe a linha inteira. Por exemplo, mesmo que o pedido e o cliente existam, o pedido não aparecerá se não possuir itens. Da mesma forma, um item não será exibido se não houver produto correspondente.
 
-## Diagnóstico
+## 5.5.2 Diagnóstico
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 Troque temporariamente por `LEFT JOIN` para enxergar onde aparecem `NULL`.
 
 Comece pela tabela principal (`pedidos`) e examine as colunas da tabela seguinte; a primeira coluna nula indica em qual relacionamento a cadeia deixou de encontrar correspondência.
@@ -54,3 +70,9 @@ Faça o diagnóstico em etapas: confirme se há pedidos, depois se cada pedido e
 Depois de identificar o ponto do problema, confira os valores das chaves (`id_pedido`, `id_cliente` e `id_produto`) e restaure `INNER JOIN` se a consulta final deve mostrar somente vendas completas.
 
 O preço usado no subtotal vem de `itens_pedido.preco_unit`, e não de `produtos.preco`. Isso permite que o relatório preserve o valor cobrado no momento do pedido, mesmo que o preço atual do produto seja alterado depois.
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](04-WHERE-HAVING.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../06-SQL-AVANCADO/01-TRANSACOES.md)
+> <br>Anterior: _5.4 WHERE x HAVING_
+> <br>Próximo: _6.1 Transações_

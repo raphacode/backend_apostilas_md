@@ -1,5 +1,52 @@
 ﻿# Capítulo 13 — Entity Framework Core e PostgreSQL
 
+> 🧭 **Navegação:** [⬅ Anterior](12-Boas-Praticas-e-Clean-Code.md) · [📚 Índice](00-Index.md) · [Próximo ➡](14-Autenticacao-JWT.md)
+> <br>Anterior: _Capítulo 12 — Boas Práticas e Clean Code_
+> <br>Próximo: _Capítulo 14 — Autenticação com JWT_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [13.1 O que é um banco de dados relacional?](#131-o-que-é-um-banco-de-dados-relacional)
+  - [13.1.1 Bancos relacionais populares](#1311-bancos-relacionais-populares)
+- [13.2 O que é um ORM?](#132-o-que-é-um-orm)
+  - [13.2.1 Vantagens](#1321-vantagens)
+  - [13.2.2 Desvantagens](#1322-desvantagens)
+- [13.3 Instalando o PostgreSQL](#133-instalando-o-postgresql)
+  - [13.3.1 Windows](#1331-windows)
+  - [13.3.2 Verificando](#1332-verificando)
+- [13.4 Pacotes NuGet do EF Core](#134-pacotes-nuget-do-ef-core)
+  - [13.4.1 Ferramenta global: `dotnet ef`](#1341-ferramenta-global-dotnet-ef)
+- [13.5 String de Conexão](#135-string-de-conexão)
+- [13.6 DbContext — o coração do EF Core](#136-dbcontext--o-coração-do-ef-core)
+- [13.7 Mapeando entidades — pasta `Mappings/`](#137-mapeando-entidades--pasta-mappings)
+  - [13.7.1 Por que separar em uma classe `MovieMap`?](#1371-por-que-separar-em-uma-classe-moviemap)
+- [13.8 Migrations — versionando o banco de dados](#138-migrations--versionando-o-banco-de-dados)
+  - [13.8.1 O problema que migrations resolve](#1381-o-problema-que-migrations-resolve)
+  - [13.8.2 Como migrations funcionam por baixo dos panos](#1382-como-migrations-funcionam-por-baixo-dos-panos)
+  - [13.8.3 Pré-requisito: instalar a CLI do EF Core](#1383-pré-requisito-instalar-a-cli-do-ef-core)
+  - [13.8.4 Criando a primeira migration](#1384-criando-a-primeira-migration)
+  - [13.8.5 Aplicando no banco](#1385-aplicando-no-banco)
+  - [13.8.6 Ciclo de vida típico de uma mudança no banco](#1386-ciclo-de-vida-típico-de-uma-mudança-no-banco)
+  - [13.8.7 Nomeando migrations corretamente](#1387-nomeando-migrations-corretamente)
+  - [13.8.8 Comandos essenciais (cola rápida)](#1388-comandos-essenciais-cola-rápida)
+  - [13.8.9 Pelo Visual Studio (Package Manager Console)](#1389-pelo-visual-studio-package-manager-console)
+  - [13.8.10 Problemas comuns e como resolver](#13810-problemas-comuns-e-como-resolver)
+  - [13.8.11 Migrations em produção](#13811-migrations-em-produção)
+  - [13.8.12 Regras de ouro](#13812-regras-de-ouro)
+- [13.9 CRUD com EF Core — exemplos práticos](#139-crud-com-ef-core--exemplos-práticos)
+  - [13.9.1 Criar (INSERT)](#1391-criar-insert)
+  - [13.9.2 Ler (SELECT)](#1392-ler-select)
+  - [13.9.3 Atualizar (UPDATE)](#1393-atualizar-update)
+  - [13.9.4 Excluir (DELETE)](#1394-excluir-delete)
+- [13.10 `AsNoTracking()` — leitura mais rápida](#1310-asnotracking--leitura-mais-rápida)
+- [13.11 Padrão usado no Movies.API](#1311-padrão-usado-no-moviesapi)
+- [13.12 Ordem de execução EF Core (resumo)](#1312-ordem-de-execução-ef-core-resumo)
+- [13.13 Resumo do capítulo](#1313-resumo-do-capítulo)
+- [13.14 Exercícios](#1314-exercícios)
+
+
 > Até aqui, nossas APIs guardavam dados **na memória**. Quando o programa parava, tudo sumia. Agora vamos aprender a **persistir de verdade** — em um banco de dados PostgreSQL — usando **Entity Framework Core (EF Core)**.
 
 > 💡 Este capítulo prepara o terreno para o **Capítulo 15**, onde vamos construir uma API completa de filmes com PostgreSQL e JWT.
@@ -7,6 +54,8 @@
 ---
 
 ## 13.1 O que é um banco de dados relacional?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Um **banco de dados relacional** organiza informações em **tabelas** — como planilhas conectadas entre si.
 
@@ -24,7 +73,7 @@ SELECT * FROM movies WHERE id = 1;
 INSERT INTO movies (title, ...) VALUES ('Matrix', ...);
 ```
 
-### Bancos relacionais populares
+### 13.1.1 Bancos relacionais populares
 
 - **PostgreSQL** — gratuito, robusto, **vamos usar este**.
 - **SQL Server** — da Microsoft, muito comum em ambientes .NET.
@@ -34,6 +83,8 @@ INSERT INTO movies (title, ...) VALUES ('Matrix', ...);
 ---
 
 ## 13.2 O que é um ORM?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 **ORM** = **Object-Relational Mapper** (Mapeador Objeto-Relacional).
 
@@ -54,14 +105,14 @@ context.SaveChanges();
 
 O ORM gera o SQL por você. **Entity Framework Core** é o ORM oficial do .NET.
 
-### Vantagens
+### 13.2.1 Vantagens
 
 - Menos SQL escrito à mão = menos erros de digitação.
 - Migrations: **versiona o banco** como se fosse código.
 - Trabalha com objetos C# **fortemente tipados**.
 - Mudar de banco (SQL Server → PostgreSQL) exige pouquíssimo esforço.
 
-### Desvantagens
+### 13.2.2 Desvantagens
 
 - Consultas muito complexas podem ficar lentas se mal escritas.
 - Curva de aprendizado inicial.
@@ -71,7 +122,9 @@ O ORM gera o SQL por você. **Entity Framework Core** é o ORM oficial do .NET.
 
 ## 13.3 Instalando o PostgreSQL
 
-### Windows
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 13.3.1 Windows
 
 1. Baixe em <https://www.postgresql.org/download/windows/>.
 2. Durante a instalação:
@@ -79,7 +132,7 @@ O ORM gera o SQL por você. **Entity Framework Core** é o ORM oficial do .NET.
    - Aceite a porta padrão `5432` — ou mude para `5432` (vamos usar `5432` no projeto Movies.API).
 3. Instale a ferramenta **pgAdmin** que vem junto — é a interface gráfica para administrar o banco.
 
-### Verificando
+### 13.3.2 Verificando
 
 Abra o pgAdmin, conecte com `postgres` + sua senha. Crie um banco chamado `movies`:
 
@@ -90,6 +143,8 @@ Abra o pgAdmin, conecte com `postgres` + sua senha. Crie um banco chamado `movie
 ---
 
 ## 13.4 Pacotes NuGet do EF Core
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Em um projeto Web API, instale:
 
@@ -107,7 +162,7 @@ dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 10.0.2
 
 > Para SQL Server seria `Microsoft.EntityFrameworkCore.SqlServer`. Para SQLite, `Microsoft.EntityFrameworkCore.Sqlite`.
 
-### Ferramenta global: `dotnet ef`
+### 13.4.1 Ferramenta global: `dotnet ef`
 
 Além dos pacotes NuGet acima, você precisa instalar **uma vez por máquina** a ferramenta de linha de comando do EF Core:
 
@@ -123,6 +178,8 @@ dotnet tool install --global dotnet-ef --version 10.0.8
 ---
 
 ## 13.5 String de Conexão
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 A **string de conexão** diz ao EF como achar o banco. Vai no `appsettings.json`:
 
@@ -146,6 +203,8 @@ A **string de conexão** diz ao EF como achar o banco. Vai no `appsettings.json`
 ---
 
 ## 13.6 DbContext — o coração do EF Core
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 O **`DbContext`** é a classe que **representa a conexão com o banco**. Ela tem um `DbSet<T>` para cada entidade (tabela).
 
@@ -192,6 +251,8 @@ public class DataContext : DbContext
 
 ## 13.7 Mapeando entidades — pasta `Mappings/`
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Cada classe Model corresponde a uma tabela. Para configurar **nomes de colunas, tamanhos, chaves**, criamos uma classe de mapeamento que implementa `IEntityTypeConfiguration<T>`:
 
 ```csharp
@@ -221,7 +282,7 @@ public class MovieMap : IEntityTypeConfiguration<Movie>
 }
 ```
 
-### Por que separar em uma classe `MovieMap`?
+### 13.7.1 Por que separar em uma classe `MovieMap`?
 
 - **Organização**: cada entidade tem sua configuração própria.
 - **Reusabilidade**: fácil de manter.
@@ -230,6 +291,8 @@ public class MovieMap : IEntityTypeConfiguration<Movie>
 ---
 
 ## 13.8 Migrations — versionando o banco de dados
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > **Migration = Git para o seu banco.** Cada migration é um "commit" que descreve uma mudança no schema. Você pode aplicar, voltar atrás, ver o histórico, gerar SQL, comparar versões.
 
@@ -592,9 +655,11 @@ Em ambiente real, você **não** roda `dotnet ef database update` direto no serv
 
 ## 13.9 CRUD com EF Core — exemplos práticos
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Assumindo que `connection` é uma instância de `DataContext`:
 
-### Criar (INSERT)
+### 13.9.1 Criar (INSERT)
 
 ```csharp
 var movie = new Movie("Matrix", "http://...", "Filme sobre...");
@@ -602,7 +667,7 @@ connection.Movies.Add(movie);
 connection.SaveChanges();   // ← só aqui o SQL é executado
 ```
 
-### Ler (SELECT)
+### 13.9.2 Ler (SELECT)
 
 ```csharp
 // Listar todos
@@ -615,7 +680,7 @@ var um = connection.Movies.FirstOrDefault(m => m.Id == 1);
 var matrixes = connection.Movies.Where(m => m.Title.Contains("Matrix")).ToList();
 ```
 
-### Atualizar (UPDATE)
+### 13.9.3 Atualizar (UPDATE)
 
 ```csharp
 var movie = connection.Movies.FirstOrDefault(m => m.Id == 1);
@@ -626,7 +691,7 @@ if (movie != null)
 }
 ```
 
-### Excluir (DELETE)
+### 13.9.4 Excluir (DELETE)
 
 ```csharp
 var movie = connection.Movies.FirstOrDefault(m => m.Id == 1);
@@ -640,6 +705,8 @@ if (movie != null)
 ---
 
 ## 13.10 `AsNoTracking()` — leitura mais rápida
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Por padrão, o EF "**rastreia**" todas as entidades que você consulta — para detectar mudanças quando você chamar `SaveChanges()`. Isso consome memória e CPU.
 
@@ -655,6 +722,8 @@ var um = connection.Movies.AsNoTracking().FirstOrDefault(m => m.Id == 1);
 ---
 
 ## 13.11 Padrão usado no Movies.API
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 No projeto **Movies.API** (que vamos construir no Cap. 15), os Services criam o `DataContext` manualmente:
 
@@ -690,6 +759,8 @@ Por que `using var connection = new DataContext();`?
 
 ## 13.12 Ordem de execução EF Core (resumo)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```
 1. Você cria/altera Models (classes C#)
 2. Cria/atualiza Mappings (IEntityTypeConfiguration)
@@ -703,6 +774,8 @@ Por que `using var connection = new DataContext();`?
 
 ## 13.13 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Banco relacional** = tabelas. **PostgreSQL** é gratuito e robusto.
 - **EF Core** é o ORM oficial do .NET. Traduz objetos em SQL.
 - **DbContext** representa a conexão; **DbSet<T>** representa cada tabela.
@@ -714,6 +787,8 @@ Por que `using var connection = new DataContext();`?
 
 ## 13.14 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Instale o PostgreSQL e crie um banco chamado `escola`.
 2. Em um novo projeto, crie a classe `Aluno` (`Id`, `Nome`, `Idade`).
 3. Crie um `AlunoMap` mapeando para a tabela `alunos`.
@@ -723,8 +798,13 @@ Por que `using var connection = new DataContext();`?
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 14 — Autenticação com JWT](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/14-Autenticacao-JWT.md))
+➡️ **Próximo capítulo:**[Capítulo 14 — Autenticação com JWT](14-Autenticacao-JWT.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](12-Boas-Praticas-e-Clean-Code.md) · [📚 Índice](00-Index.md) · [Próximo ➡](14-Autenticacao-JWT.md)
+> <br>Anterior: _Capítulo 12 — Boas Práticas e Clean Code_
+> <br>Próximo: _Capítulo 14 — Autenticação com JWT_

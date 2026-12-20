@@ -1,9 +1,27 @@
-# Popular banco `loja` — 30 registros por tabela
+# 7.8 Popular banco `loja` — 30 registros por tabela
+
+> 🧭 **Navegação:** [⬅ Anterior](06-CONSULTAS-LOJA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../08-PROJETO-PADARIA/00-PROJETO-PADARIA.md)
+> <br>Anterior: _7.6 Consultas do banco loja_
+> <br>Próximo: _8.0 🥖 Projeto Final — Padaria_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [7.8.1 Resultado esperado](#781-resultado-esperado)
+- [7.8.2 Ordem de execução](#782-ordem-de-execução)
+- [7.8.3 Script de população](#783-script-de-população)
+- [7.8.4 Conferência das quantidades](#784-conferência-das-quantidades)
+- [7.8.5 Conferência dos relacionamentos](#785-conferência-dos-relacionamentos)
+- [7.8.6 Consulta extra: total por pedido](#786-consulta-extra-total-por-pedido)
+
 
 > [!WARNING]
 > Script para banco de aula. Ele apaga os registros atuais das quatro tabelas e reinicia os IDs. Execute-o somente quando puder descartar os dados existentes.
 
-## Resultado esperado
+## 7.8.1 Resultado esperado
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 | Tabela | Registros após o script |
 |---|---:|
@@ -12,7 +30,9 @@
 | `pedidos` | 30 |
 | `itens_pedido` | 30 |
 
-## Ordem de execução
+## 7.8.2 Ordem de execução
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 O script respeita as chaves estrangeiras nesta sequência:
 
@@ -22,7 +42,9 @@ clientes + produtos → pedidos → itens_pedido
 
 Para que `itens_pedido` também tenha exatamente 30 registros, cada pedido criado recebe um único item. Em uma aplicação real, um pedido pode ter vários itens.
 
-## Script de população
+## 7.8.3 Script de população
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 ```sql
 BEGIN;
@@ -295,7 +317,9 @@ WHERE pedido.posicao <= 30;
 COMMIT;
 ```
 
-## Conferência das quantidades
+## 7.8.4 Conferência das quantidades
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Execute após o script. Cada resultado deve ser `30`.
 
@@ -310,7 +334,9 @@ SELECT 'itens_pedido', COUNT(*) FROM itens_pedido
 ORDER BY tabela;
 ```
 
-## Conferência dos relacionamentos
+## 7.8.5 Conferência dos relacionamentos
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Esta consulta mostra os 30 itens criados com o cliente, pedido, produto, quantidade e total de cada linha.
 
@@ -333,7 +359,9 @@ INNER JOIN produtos AS produto
 ORDER BY pedido.id_pedido;
 ```
 
-## Consulta extra: total por pedido
+## 7.8.6 Consulta extra: total por pedido
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 ```sql
 SELECT
@@ -353,3 +381,9 @@ GROUP BY
     pedido.status
 ORDER BY pedido.id_pedido;
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](06-CONSULTAS-LOJA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../08-PROJETO-PADARIA/00-PROJETO-PADARIA.md)
+> <br>Anterior: _7.6 Consultas do banco loja_
+> <br>Próximo: _8.0 🥖 Projeto Final — Padaria_

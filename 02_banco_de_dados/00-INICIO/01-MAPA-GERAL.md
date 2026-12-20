@@ -1,4 +1,14 @@
-# 🧠 Mapa Geral
+# 0.1 🧠 Mapa Geral
+
+> 🧭 **Navegação:** [⬅ Anterior](00-INICIO-AQUI.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](02-PLANO-2-AULAS-14H.md)
+> <br>Anterior: _0.0 🐘 Apostila Completa PostgreSQL_
+> <br>Próximo: _0.2 Plano — 2 aulas de 14h_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+
 
 ```mermaid
 mindmap
@@ -55,3 +65,9 @@ mindmap
       Conferir COUNT
       RLS
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](00-INICIO-AQUI.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](02-PLANO-2-AULAS-14H.md)
+> <br>Anterior: _0.0 🐘 Apostila Completa PostgreSQL_
+> <br>Próximo: _0.2 Plano — 2 aulas de 14h_

@@ -1,20 +1,86 @@
 ﻿# Capítulo 9 — Fundamentos de API e HTTP
 
+> 🧭 **Navegação:** [⬅ Anterior](08-Interfaces-e-Classes-Abstratas.md) · [📚 Índice](00-Index.md) · [Próximo ➡](10-Construindo-API-REST-ASPNET-Core.md)
+> <br>Anterior: _Capítulo 8 — Interfaces e Classes Abstratas_
+> <br>Próximo: _Capítulo 10 — Construindo uma API REST com ASP.NET Core_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [9.1 O que é uma API (revisão e aprofundamento)](#91-o-que-é-uma-api-revisão-e-aprofundamento)
+  - [9.1.1 Definição mais técnica](#911-definição-mais-técnica)
+  - [9.1.2 API como contrato](#912-api-como-contrato)
+  - [9.1.3 O que uma API não é](#913-o-que-uma-api-não-é)
+  - [9.1.4 Tipos de API](#914-tipos-de-api)
+- [9.2 O que é REST?](#92-o-que-é-rest)
+  - [9.2.1 Em uma frase](#921-em-uma-frase)
+  - [9.2.2 REST com mais profundidade](#922-rest-com-mais-profundidade)
+  - [9.2.3 Stateless na prática](#923-stateless-na-prática)
+- [9.3 HTTP — o protocolo da web](#93-http--o-protocolo-da-web)
+  - [9.3.1 Anatomia de uma requisição HTTP](#931-anatomia-de-uma-requisição-http)
+  - [9.3.2 Anatomia de uma resposta HTTP](#932-anatomia-de-uma-resposta-http)
+  - [9.3.3 HTTP vs HTTPS](#933-http-vs-https)
+  - [9.3.4 O que acontece antes do backend receber a requisição?](#934-o-que-acontece-antes-do-backend-receber-a-requisição)
+  - [9.3.5 Requisição no detalhe](#935-requisição-no-detalhe)
+  - [9.3.6 Resposta no detalhe](#936-resposta-no-detalhe)
+- [9.4 Verbos HTTP](#94-verbos-http)
+  - [9.4.1 Exemplos práticos](#941-exemplos-práticos)
+  - [9.4.2 Idempotência (conceito importante)](#942-idempotência-conceito-importante)
+  - [9.4.3 Verbos HTTP em detalhes](#943-verbos-http-em-detalhes)
+  - [9.4.4 `PUT` vs `PATCH`](#944-put-vs-patch)
+  - [9.4.5 Quando `POST` não significa apenas criar](#945-quando-post-não-significa-apenas-criar)
+- [9.5 Status Codes](#95-status-codes)
+  - [9.5.1 Os mais importantes](#951-os-mais-importantes)
+  - [9.5.2 Catálogo ampliado de status codes](#952-catálogo-ampliado-de-status-codes)
+  - [9.5.3 1xx — Informacionais](#953-1xx--informacionais)
+  - [9.5.4 2xx — Sucesso](#954-2xx--sucesso)
+  - [9.5.5 3xx — Redirecionamento](#955-3xx--redirecionamento)
+  - [9.5.6 4xx — Erro do cliente](#956-4xx--erro-do-cliente)
+  - [9.5.7 5xx — Erro do servidor](#957-5xx--erro-do-servidor)
+  - [9.5.8 Como escolher o status code certo em uma API](#958-como-escolher-o-status-code-certo-em-uma-api)
+- [9.6 JSON](#96-json)
+  - [9.6.1 Por que JSON?](#961-por-que-json)
+  - [9.6.2 Sintaxe](#962-sintaxe)
+  - [9.6.3 Tipos suportados](#963-tipos-suportados)
+  - [9.6.4 Regras importantes](#964-regras-importantes)
+  - [9.6.5 JSON em C#](#965-json-em-c)
+- [9.7 Endpoints e Rotas](#97-endpoints-e-rotas)
+  - [9.7.1 Padrões de rotas REST](#971-padrões-de-rotas-rest)
+  - [9.7.2 Recursos aninhados](#972-recursos-aninhados)
+  - [9.7.3 URL, rota, recurso e endpoint](#973-url-rota-recurso-e-endpoint)
+  - [9.7.4 Endpoints devem expressar recursos, não telas](#974-endpoints-devem-expressar-recursos-não-telas)
+  - [9.7.5 Rotas boas vs rotas confusas](#975-rotas-boas-vs-rotas-confusas)
+  - [9.7.6 Endpoint também tem contrato de entrada e saída](#976-endpoint-também-tem-contrato-de-entrada-e-saída)
+- [9.8 Parâmetros — Route, Query, Body, Header](#98-parâmetros--route-query-body-header)
+  - [9.8.1 1. Parâmetros de Rota (Route)](#981-1-parâmetros-de-rota-route)
+  - [9.8.2 2. Query String](#982-2-query-string)
+  - [9.8.3 3. Body (corpo)](#983-3-body-corpo)
+  - [9.8.4 4. Headers](#984-4-headers)
+  - [9.8.5 Quando usar cada um?](#985-quando-usar-cada-um)
+- [9.9 Como testar uma API?](#99-como-testar-uma-api)
+- [9.10 Boas práticas em APIs REST](#910-boas-práticas-em-apis-rest)
+- [9.11 Resumo do capítulo](#911-resumo-do-capítulo)
+- [9.12 Exercícios (sem código)](#912-exercícios-sem-código)
+
+
 > Antes de criar uma API, você precisa entender como **a internet conversa**. Este capítulo explica os tijolos que sustentam toda a web.
 
 ---
 
 ## 9.1 O que é uma API (revisão e aprofundamento)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 No Capítulo 1 vimos que uma API é uma "porta de entrada" para sistemas conversarem. Agora vamos aprofundar.
 
-### Definição mais técnica
+### 9.1.1 Definição mais técnica
 
 > **API (Application Programming Interface)**: um conjunto de **regras e endereços padronizados** que permite que dois sistemas troquem informações de forma previsível.
 
 Uma API expõe um conjunto de **endpoints** (URLs específicas), cada um aceitando determinados **métodos** e **dados**, e devolvendo determinadas **respostas**.
 
-### API como contrato
+### 9.1.2 API como contrato
 
 Uma API funciona como um **contrato** entre quem consome e quem fornece um sistema.
 
@@ -32,7 +98,7 @@ O consumidor da API não precisa saber se por dentro o backend usa C#, Java, Pyt
 
 Por isso documentação é tão importante. Em uma API real, o "cardápio" pode ser uma documentação escrita, uma coleção do Postman, ou uma especificação **Swagger/OpenAPI**.
 
-### O que uma API não é
+### 9.1.3 O que uma API não é
 
 Para evitar confusão:
 
@@ -41,7 +107,7 @@ Para evitar confusão:
 - API **não é necessariamente REST**. REST é um estilo possível de API.
 - API **não é só uma URL**. A URL sozinha não diz tudo; o endpoint completo envolve método, rota, parâmetros, headers, body e resposta esperada.
 
-### Tipos de API
+### 9.1.4 Tipos de API
 
 - **API REST** (a mais comum hoje, e o foco desta apostila).
 - **API SOAP** (mais antiga, ainda usada em sistemas corporativos legados).
@@ -54,6 +120,8 @@ Vamos focar em **REST**.
 
 ## 9.2 O que é REST?
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **REST** = **REpresentational State Transfer**.
 
 É um **estilo arquitetural** (não é um protocolo) baseado em alguns princípios:
@@ -64,11 +132,11 @@ Vamos focar em **REST**.
 4. **Verbos HTTP**: as ações são feitas pelos métodos HTTP padrão (`GET`, `POST`, `PUT`, `DELETE`).
 5. **Representações**: os recursos trafegam como **JSON** (geralmente), mas poderia ser XML, HTML, etc.
 
-### Em uma frase
+### 9.2.1 Em uma frase
 
 > Uma **API REST** é uma API onde cada coisa importante tem uma **URL**, e a gente **age sobre ela** usando os verbos do HTTP.
 
-### REST com mais profundidade
+### 9.2.2 REST com mais profundidade
 
 Em REST, o foco não é criar URLs com nomes de ações, como `/criarProduto`, `/deletarProduto` ou `/buscarUsuario`. O foco é expor **recursos**:
 
@@ -88,7 +156,7 @@ A ação vem do verbo HTTP:
 
 Isso deixa a API previsível. Quando você aprende o padrão de um recurso, consegue adivinhar o padrão dos outros.
 
-### Stateless na prática
+### 9.2.3 Stateless na prática
 
 REST costuma ser **stateless**. Isso significa que cada requisição precisa carregar as informações necessárias para ser entendida.
 
@@ -106,11 +174,13 @@ Isso facilita escalar uma API para vários servidores, porque qualquer servidor 
 
 ## 9.3 HTTP — o protocolo da web
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **HTTP** = **HyperText Transfer Protocol**. É a "linguagem" usada pelos navegadores e APIs para conversar pela internet.
 
 Toda comunicação HTTP é um **par**: **requisição** (do cliente) → **resposta** (do servidor).
 
-### Anatomia de uma requisição HTTP
+### 9.3.1 Anatomia de uma requisição HTTP
 
 ```
 GET /usuarios/42 HTTP/1.1
@@ -135,7 +205,7 @@ Componentes:
 | `Content-Type: ...` | **Header**: tipo do corpo. |
 | O JSON do final | **Body** (corpo) — opcional. |
 
-### Anatomia de uma resposta HTTP
+### 9.3.2 Anatomia de uma resposta HTTP
 
 ```
 HTTP/1.1 200 OK
@@ -158,7 +228,7 @@ Componentes:
 | `Content-Length` | Tamanho em bytes. |
 | O JSON | **Body** com a resposta. |
 
-### HTTP vs HTTPS
+### 9.3.3 HTTP vs HTTPS
 
 **HTTP** define a conversa. **HTTPS** protege a conversa.
 
@@ -177,7 +247,7 @@ HTTPS não transforma automaticamente uma API ruim em segura. Ele protege o cami
 
 Em desenvolvimento local é comum ver URLs como `https://localhost:5001`. Nesse caso, o certificado costuma ser de desenvolvimento. Em produção, o certificado precisa ser válido para o domínio real da API.
 
-### O que acontece antes do backend receber a requisição?
+### 9.3.4 O que acontece antes do backend receber a requisição?
 
 Quando o cliente chama `https://api.exemplo.com/produtos/15`, existe um caminho antes do seu código C# executar:
 
@@ -194,7 +264,7 @@ Quando o cliente chama `https://api.exemplo.com/produtos/15`, existe um caminho 
 
 Você não precisa configurar tudo isso manualmente no começo, mas precisa entender que backend profissional não é só "um método rodando": é uma aplicação recebendo tráfego real por uma cadeia de rede, segurança e processamento.
 
-### Requisição no detalhe
+### 9.3.5 Requisição no detalhe
 
 Uma requisição pode carregar informações em vários lugares:
 
@@ -223,7 +293,7 @@ Content-Type: application/json
 }
 ```
 
-### Resposta no detalhe
+### 9.3.6 Resposta no detalhe
 
 Uma resposta também tem camadas:
 
@@ -263,6 +333,8 @@ Content-Type: application/json
 
 ## 9.4 Verbos HTTP
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Os verbos indicam **a intenção da requisição**.
 
 | Verbo | Uso típico | "Significado" |
@@ -274,7 +346,7 @@ Os verbos indicam **a intenção da requisição**.
 | `DELETE` | **Excluir** | "Apaga X" |
 | `OPTIONS` | Consultar o que é permitido | "O que posso fazer aqui?" |
 
-### Exemplos práticos
+### 9.4.1 Exemplos práticos
 
 | Requisição | Significado |
 |---|---|
@@ -285,7 +357,7 @@ Os verbos indicam **a intenção da requisição**.
 | `PATCH /produtos/15` | Atualizar só alguns campos do produto 15 |
 | `DELETE /produtos/15` | Apagar o produto 15 |
 
-### Idempotência (conceito importante)
+### 9.4.2 Idempotência (conceito importante)
 
 Um verbo é **idempotente** se chamá-lo **várias vezes** dá o **mesmo resultado** que chamá-lo uma vez.
 
@@ -299,7 +371,7 @@ Um verbo é **idempotente** se chamá-lo **várias vezes** dá o **mesmo resulta
 
 Isso importa: clientes podem **repetir** requisições idempotentes em caso de erro, sem medo de duplicar dados.
 
-### Verbos HTTP em detalhes
+### 9.4.3 Verbos HTTP em detalhes
 
 Na prática de APIs REST, você usará `GET`, `POST`, `PUT`, `PATCH` e `DELETE` o tempo todo. Mas o HTTP tem outros métodos, e é bom reconhecer cada um:
 
@@ -317,7 +389,7 @@ Na prática de APIs REST, você usará `GET`, `POST`, `PUT`, `PATCH` e `DELETE` 
 
 **Seguro**, aqui, não significa "protegido contra hackers". Significa que o método não deveria mudar dados no servidor. `GET`, `HEAD` e `OPTIONS` são considerados seguros porque servem para consultar.
 
-### `PUT` vs `PATCH`
+### 9.4.4 `PUT` vs `PATCH`
 
 Essa diferença confunde muito:
 
@@ -352,7 +424,7 @@ Content-Type: application/json
 
 Em projetos didáticos, muita gente usa `PUT` para atualização geral e deixa `PATCH` para depois. Em APIs profissionais, vale ser intencional: se a atualização é parcial, `PATCH` comunica melhor a intenção.
 
-### Quando `POST` não significa apenas criar
+### 9.4.5 Quando `POST` não significa apenas criar
 
 O uso mais clássico de `POST` é criar:
 
@@ -374,6 +446,8 @@ Isso deve ser usado com cuidado. Se tudo virar `POST /fazerAlgumaCoisa`, a API p
 
 ## 9.5 Status Codes
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 São números de 3 dígitos que dizem **o que aconteceu** com a requisição. Agrupados em categorias:
 
 | Faixa | Categoria | Significado |
@@ -384,7 +458,7 @@ São números de 3 dígitos que dizem **o que aconteceu** com a requisição. Ag
 | **4xx** | **Erro do cliente** | Você errou no pedido |
 | **5xx** | **Erro do servidor** | Eu (servidor) bugei |
 
-### Os mais importantes
+### 9.5.1 Os mais importantes
 
 | Code | Nome | Quando usar |
 |---|---|---|
@@ -404,13 +478,13 @@ São números de 3 dígitos que dizem **o que aconteceu** com a requisição. Ag
 > - **401**: você não disse quem é.
 > - **403**: eu sei quem você é, mas você não pode fazer isso.
 
-### Catálogo ampliado de status codes
+### 9.5.2 Catálogo ampliado de status codes
 
 Você não precisa decorar todos. Na prática, uma API comum usa muito `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, `422` e `500`. Mas é importante reconhecer o mapa completo para entender logs, proxies, gateways, navegadores e integrações externas.
 
 A IANA mantém o registro oficial dos status codes HTTP: <https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml>.
 
-### 1xx — Informacionais
+### 9.5.3 1xx — Informacionais
 
 Esses códigos dizem: "recebi algo e ainda estou processando". Eles raramente aparecem diretamente no código da sua API.
 
@@ -423,7 +497,7 @@ Esses códigos dizem: "recebi algo e ainda estou processando". Eles raramente ap
 | `104` | Upload Resumption Supported | Código temporário para suporte a retomada de upload. É específico e pode mudar com a evolução da especificação. |
 | `105-199` | Não atribuídos | Faixa livre no registro oficial. Não invente uso próprio em API pública. |
 
-### 2xx — Sucesso
+### 9.5.4 2xx — Sucesso
 
 Esses códigos dizem: "a requisição foi aceita e deu certo de algum modo".
 
@@ -442,7 +516,7 @@ Esses códigos dizem: "a requisição foi aceita e deu certo de algum modo".
 | `226` | IM Used | Resposta representa o resultado de manipulações de instância. Muito raro em APIs REST comuns. |
 | `227-299` | Não atribuídos | Faixa livre. |
 
-### 3xx — Redirecionamento
+### 9.5.5 3xx — Redirecionamento
 
 Esses códigos dizem: "para completar, vá para outro lugar" ou "use uma versão em cache".
 
@@ -461,7 +535,7 @@ Esses códigos dizem: "para completar, vá para outro lugar" ou "use uma versão
 
 Em APIs, redirecionamento deve ser usado com cuidado. Para mudança de versão, geralmente é melhor documentar `/api/v1` e `/api/v2` do que depender de redirecionamentos invisíveis.
 
-### 4xx — Erro do cliente
+### 9.5.6 4xx — Erro do cliente
 
 Esses códigos dizem: "o servidor entendeu a requisição, mas o problema está no pedido enviado".
 
@@ -502,7 +576,7 @@ Esses códigos dizem: "o servidor entendeu a requisição, mas o problema está 
 | `451` | Unavailable For Legal Reasons | Conteúdo indisponível por motivo legal. |
 | `452-499` | Não atribuídos | Faixa livre. Alguns servidores usam códigos não oficiais nessa faixa, como `499`, mas não são padrão HTTP. |
 
-### 5xx — Erro do servidor
+### 9.5.7 5xx — Erro do servidor
 
 Esses códigos dizem: "a requisição parecia válida, mas o servidor ou algum intermediário falhou".
 
@@ -522,7 +596,7 @@ Esses códigos dizem: "a requisição parecia válida, mas o servidor ou algum i
 | `511` | Network Authentication Required | Cliente precisa autenticar na rede, comum em portais cativos de Wi-Fi. |
 | `512-599` | Não atribuídos | Faixa livre. |
 
-### Como escolher o status code certo em uma API
+### 9.5.8 Como escolher o status code certo em uma API
 
 Use esta cola mental:
 
@@ -549,15 +623,17 @@ Regra de ouro: **status code não é decoração**. Ele é parte do contrato da 
 
 ## 9.6 JSON
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **JSON** = **JavaScript Object Notation**. É o **formato padrão** de troca de dados em APIs modernas.
 
-### Por que JSON?
+### 9.6.1 Por que JSON?
 
 - **Legível por humanos**.
 - **Simples** de gerar e processar.
 - **Suportado por todas as linguagens**.
 
-### Sintaxe
+### 9.6.2 Sintaxe
 
 ```json
 {
@@ -574,7 +650,7 @@ Regra de ouro: **status code não é decoração**. Ele é parte do contrato da 
 }
 ```
 
-### Tipos suportados
+### 9.6.3 Tipos suportados
 
 | Tipo | Exemplo |
 |---|---|
@@ -585,13 +661,13 @@ Regra de ouro: **status code não é decoração**. Ele é parte do contrato da 
 | objeto | `{ }` |
 | array | `[ ]` |
 
-### Regras importantes
+### 9.6.4 Regras importantes
 
 - **Chaves entre aspas duplas**: `"nome"`, **nunca** `'nome'` ou sem aspas.
 - **Vírgula separa** campos, **mas não no último**.
 - **Strings sempre com aspas duplas**.
 
-### JSON em C#
+### 9.6.5 JSON em C#
 
 C# tem suporte nativo via `System.Text.Json`:
 
@@ -612,6 +688,8 @@ ASP.NET Core faz isso **automaticamente** para você na maioria dos casos.
 
 ## 9.7 Endpoints e Rotas
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Um **endpoint** é uma "porta" da API: um par **verbo + caminho**. Exemplos:
 
 ```
@@ -624,7 +702,7 @@ DELETE /produtos/{id}
 
 **Rota** é o **caminho** propriamente dito (`/produtos/{id}`). Um endpoint é a rota **+** o método.
 
-### Padrões de rotas REST
+### 9.7.1 Padrões de rotas REST
 
 Para um recurso `produtos`:
 
@@ -636,7 +714,7 @@ Para um recurso `produtos`:
 | `PUT /produtos/15` | Atualiza |
 | `DELETE /produtos/15` | Remove |
 
-### Recursos aninhados
+### 9.7.2 Recursos aninhados
 
 Quando há relação entre recursos:
 
@@ -646,7 +724,7 @@ POST /usuarios/42/pedidos          ← novo pedido para o usuário 42
 GET  /usuarios/42/pedidos/7        ← pedido 7 do usuário 42
 ```
 
-### URL, rota, recurso e endpoint
+### 9.7.3 URL, rota, recurso e endpoint
 
 Essas palavras aparecem juntas, mas não são exatamente a mesma coisa:
 
@@ -669,7 +747,7 @@ DELETE /produtos/15
 
 A rota é a mesma, mas a intenção muda completamente por causa do verbo.
 
-### Endpoints devem expressar recursos, não telas
+### 9.7.4 Endpoints devem expressar recursos, não telas
 
 Uma API não precisa copiar os nomes das páginas do frontend.
 
@@ -683,7 +761,7 @@ GET /relatorios/vendas?periodo=mensal
 
 O endpoint deve representar uma capacidade do sistema, não necessariamente uma tela específica.
 
-### Rotas boas vs rotas confusas
+### 9.7.5 Rotas boas vs rotas confusas
 
 | Evite | Prefira | Motivo |
 |---|---|---|
@@ -693,7 +771,7 @@ O endpoint deve representar uma capacidade do sistema, não necessariamente uma 
 | `/usuarios/42/listar-pedidos` | `GET /usuarios/42/pedidos` | Pedidos são recurso relacionado ao usuário. |
 | `/api/produtos?id=15` | `/api/produtos/15` | Identificador principal costuma ficar na rota. |
 
-### Endpoint também tem contrato de entrada e saída
+### 9.7.6 Endpoint também tem contrato de entrada e saída
 
 Quando você documenta um endpoint, não basta dizer a URL. O contrato completo deveria responder:
 
@@ -715,9 +793,11 @@ Essa visão evita uma API que "funciona no meu Swagger", mas ninguém sabe consu
 
 ## 9.8 Parâmetros — Route, Query, Body, Header
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Existem **quatro lugares** onde uma requisição pode carregar dados.
 
-### 1. Parâmetros de Rota (Route)
+### 9.8.1 1. Parâmetros de Rota (Route)
 
 Vão **dentro do caminho** da URL:
 
@@ -728,7 +808,7 @@ GET /usuarios/42/pedidos/7
 
 Servem para **identificar um recurso específico**. São **obrigatórios** na rota.
 
-### 2. Query String
+### 9.8.2 2. Query String
 
 Vêm **depois do `?`** na URL, no formato `chave=valor`:
 
@@ -738,7 +818,7 @@ GET /produtos?categoria=eletronicos&precoMax=1000&ordenar=preco
 
 Servem para **filtrar, paginar, ordenar**. São **opcionais** geralmente.
 
-### 3. Body (corpo)
+### 9.8.3 3. Body (corpo)
 
 São **dados enviados no corpo** da requisição (geralmente JSON). Usado em **`POST`**, **`PUT`**, **`PATCH`**.
 
@@ -752,7 +832,7 @@ Content-Type: application/json
 }
 ```
 
-### 4. Headers
+### 9.8.4 4. Headers
 
 Informações **complementares** da requisição:
 
@@ -764,7 +844,7 @@ Content-Type: application/json
 
 Usados para autenticação, idioma, formato, etc.
 
-### Quando usar cada um?
+### 9.8.5 Quando usar cada um?
 
 | Situação | Use |
 |---|---|
@@ -776,6 +856,8 @@ Usados para autenticação, idioma, formato, etc.
 ---
 
 ## 9.9 Como testar uma API?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Antes de criar uma, é bom saber **testar**. Ferramentas:
 
@@ -798,6 +880,8 @@ curl -X POST https://api.exemplo.com/produtos \
 
 ## 9.10 Boas práticas em APIs REST
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. **Use substantivos no plural** para recursos: `/produtos`, não `/produto`, nem `/listarProdutos`.
 2. **Use os verbos HTTP corretamente.** Não faça `GET /deletarProduto`.
 3. **Status codes adequados.** Retornar `200 OK` quando deu erro é pecado mortal.
@@ -813,6 +897,8 @@ curl -X POST https://api.exemplo.com/produtos \
 
 ## 9.11 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - API REST é o estilo mais usado para APIs hoje.
 - API é um **contrato**: método, rota, dados de entrada, respostas possíveis e regras de acesso.
 - HTTP é o protocolo: cada interação é **requisição → resposta**.
@@ -827,6 +913,8 @@ curl -X POST https://api.exemplo.com/produtos \
 ---
 
 ## 9.12 Exercícios (sem código)
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 1. Para cada situação, indique o **verbo HTTP** e a **rota**:
    - Listar todos os clientes.
@@ -859,8 +947,13 @@ curl -X POST https://api.exemplo.com/produtos \
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 10 — Construindo uma API REST com ASP.NET Core](3-Apostilas/backend/01_csharp_dotnet/dotnet_8/10-Construindo-API-REST-ASPNET-Core.md))
+➡️ **Próximo capítulo:**[Capítulo 10 — Construindo uma API REST com ASP.NET Core](10-Construindo-API-REST-ASPNET-Core.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](08-Interfaces-e-Classes-Abstratas.md) · [📚 Índice](00-Index.md) · [Próximo ➡](10-Construindo-API-REST-ASPNET-Core.md)
+> <br>Anterior: _Capítulo 8 — Interfaces e Classes Abstratas_
+> <br>Próximo: _Capítulo 10 — Construindo uma API REST com ASP.NET Core_

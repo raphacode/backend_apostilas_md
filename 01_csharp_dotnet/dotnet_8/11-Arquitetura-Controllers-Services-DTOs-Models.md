@@ -1,10 +1,45 @@
 ﻿# Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models
 
+> 🧭 **Navegação:** [⬅ Anterior](10-Construindo-API-REST-ASPNET-Core.md) · [📚 Índice](00-Index.md) · [Próximo ➡](12-Boas-Praticas-e-Clean-Code.md)
+> <br>Anterior: _Capítulo 10 — Construindo uma API REST com ASP.NET Core_
+> <br>Próximo: _Capítulo 12 — Boas Práticas e Clean Code_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [11.1 O problema de "tudo no Controller"](#111-o-problema-de-tudo-no-controller)
+- [11.2 As camadas típicas](#112-as-camadas-típicas)
+- [11.3 Models (Entidades)](#113-models-entidades)
+- [11.4 DTOs (Data Transfer Objects)](#114-dtos-data-transfer-objects)
+  - [11.4.1 Por que separar Model e DTO?](#1141-por-que-separar-model-e-dto)
+  - [11.4.2 Exemplo](#1142-exemplo)
+  - [11.4.3 Convertendo Model ↔ DTO](#1143-convertendo-model--dto)
+- [11.5 Services (Camada de negócio)](#115-services-camada-de-negócio)
+  - [11.5.1 Interface primeiro](#1151-interface-primeiro)
+  - [11.5.2 Implementação](#1152-implementação)
+- [11.6 Repositories (Acesso a dados)](#116-repositories-acesso-a-dados)
+  - [11.6.1 Interface](#1161-interface)
+  - [11.6.2 Implementação em memória (para começar)](#1162-implementação-em-memória-para-começar)
+- [11.7 Controller enxuto](#117-controller-enxuto)
+- [11.8 Injeção de Dependência](#118-injeção-de-dependência)
+  - [11.8.1 O conceito](#1181-o-conceito)
+  - [11.8.2 Configurando no `Program.cs`](#1182-configurando-no-programcs)
+  - [11.8.3 Tempos de vida](#1183-tempos-de-vida)
+- [11.9 Estrutura de pastas recomendada](#119-estrutura-de-pastas-recomendada)
+- [11.10 Tratamento de erros centralizado](#1110-tratamento-de-erros-centralizado)
+- [11.11 Exemplo completo de fluxo](#1111-exemplo-completo-de-fluxo)
+- [11.12 Resumo do capítulo](#1112-resumo-do-capítulo)
+- [11.13 Exercícios](#1113-exercícios)
+
+
 > Colocar tudo no Controller é fácil — e errado. Aqui você aprende a **organizar** seu projeto como os profissionais.
 
 ---
 
 ## 11.1 O problema de "tudo no Controller"
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 No capítulo anterior, todo o código estava dentro do Controller. Funciona, mas:
 
@@ -19,6 +54,8 @@ No capítulo anterior, todo o código estava dentro do Controller. Funciona, mas
 ---
 
 ## 11.2 As camadas típicas
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```
 ┌─────────────────────────────────────────┐
@@ -41,6 +78,8 @@ E circulam **objetos**:
 
 ## 11.3 Models (Entidades)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 São as classes que representam **as coisas do sistema**: `Produto`, `Cliente`, `Pedido`. Frequentemente espelham tabelas do banco.
 
 ```csharp
@@ -62,9 +101,11 @@ public class Produto
 
 ## 11.4 DTOs (Data Transfer Objects)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Um **DTO** é uma classe que existe **só para transitar dados pela API**.
 
-### Por que separar Model e DTO?
+### 11.4.1 Por que separar Model e DTO?
 
 | Motivo | Explicação |
 |---|---|
@@ -73,7 +114,7 @@ Um **DTO** é uma classe que existe **só para transitar dados pela API**.
 | **Validação específica** | Os campos requeridos para criar são diferentes dos para atualizar. |
 | **Performance** | Trafega só o necessário. |
 
-### Exemplo
+### 11.4.2 Exemplo
 
 ```csharp
 // DTOs/CriarProdutoDto.cs
@@ -96,7 +137,7 @@ public class ProdutoRespostaDto
 }
 ```
 
-### Convertendo Model ↔ DTO
+### 11.4.3 Convertendo Model ↔ DTO
 
 Manualmente:
 
@@ -115,9 +156,11 @@ Em projetos maiores, usa-se bibliotecas como **AutoMapper** ou **Mapster**.
 
 ## 11.5 Services (Camada de negócio)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 O **Service** contém a **lógica do sistema**: regras de negócio, validações cruzadas, orquestração.
 
-### Interface primeiro
+### 11.5.1 Interface primeiro
 
 ```csharp
 // Services/IProdutoService.cs
@@ -131,7 +174,7 @@ public interface IProdutoService
 }
 ```
 
-### Implementação
+### 11.5.2 Implementação
 
 ```csharp
 // Services/ProdutoService.cs
@@ -204,9 +247,11 @@ public class ProdutoService : IProdutoService
 
 ## 11.6 Repositories (Acesso a dados)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 O **Repository** isola o **acesso ao banco** (ou outra fonte). O resto do sistema **não sabe** se é SQL Server, Mongo ou um arquivo CSV.
 
-### Interface
+### 11.6.1 Interface
 
 ```csharp
 public interface IProdutoRepository
@@ -220,7 +265,7 @@ public interface IProdutoRepository
 }
 ```
 
-### Implementação em memória (para começar)
+### 11.6.2 Implementação em memória (para começar)
 
 ```csharp
 public class ProdutoRepositoryMemoria : IProdutoRepository
@@ -256,6 +301,8 @@ public class ProdutoRepositoryMemoria : IProdutoRepository
 ---
 
 ## 11.7 Controller enxuto
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Com Service e Repository prontos, o Controller fica **fininho**:
 
@@ -312,9 +359,11 @@ O Controller só **traduz HTTP ↔ Service**. Toda lógica fica no Service.
 
 ## 11.8 Injeção de Dependência
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Você reparou que o Controller recebe `IProdutoService` no construtor? E o Service recebe `IProdutoRepository`? Isso é **Injeção de Dependência (DI)**.
 
-### O conceito
+### 11.8.1 O conceito
 
 Em vez de a classe **criar** suas dependências (`new ProdutoService()`), ela **recebe** prontas. Vantagens:
 
@@ -322,7 +371,7 @@ Em vez de a classe **criar** suas dependências (`new ProdutoService()`), ela **
 - **Testar** com facilidade (passar uma versão fake).
 - **Acoplamento baixo** — o Controller depende de **`IProdutoService`** (contrato), não de uma classe específica.
 
-### Configurando no `Program.cs`
+### 11.8.2 Configurando no `Program.cs`
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -339,7 +388,7 @@ var app = builder.Build();
 // ...
 ```
 
-### Tempos de vida
+### 11.8.3 Tempos de vida
 
 | Método | Quando uma nova instância é criada |
 |---|---|
@@ -361,6 +410,8 @@ var app = builder.Build();
 ---
 
 ## 11.9 Estrutura de pastas recomendada
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```
 MinhaApi/
@@ -401,6 +452,8 @@ Não há "uma forma certa". A regra é: **seja consistente**.
 
 ## 11.10 Tratamento de erros centralizado
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Em vez de cada Controller capturar exceções, crie um **middleware**:
 
 ```csharp
@@ -439,6 +492,8 @@ app.UseMiddleware<ManipuladorDeExcecoes>();
 
 ## 11.11 Exemplo completo de fluxo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Cliente envia: `POST /api/produtos` com `{ "nome": "Mouse", "preco": 80 }`
 
 1. **Pipeline** ASP.NET → roteamento.
@@ -457,6 +512,8 @@ Cada camada com **um único papel**. **Esse é o segredo.**
 
 ## 11.12 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Controllers** lidam só com HTTP.
 - **Services** contêm a regra de negócio.
 - **Repositories** acessam o banco.
@@ -468,6 +525,8 @@ Cada camada com **um único papel**. **Esse é o segredo.**
 
 ## 11.13 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Refatore o `ClientesController` do capítulo anterior em **Controller + Service + Repository (em memória) + DTOs**.
 2. Adicione regra de negócio no `ClienteService`: não permitir e-mails duplicados.
 3. Crie dois DTOs: `CriarClienteDto` e `ClienteRespostaDto`. Garanta que campos sensíveis (se houver) não vão na resposta.
@@ -476,8 +535,13 @@ Cada camada com **um único papel**. **Esse é o segredo.**
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 12 — Boas Práticas e Clean Code](3-Apostilas/backend/01_csharp_dotnet/dotnet_8/12-Boas-Praticas-e-Clean-Code.md))
+➡️ **Próximo capítulo:**[Capítulo 12 — Boas Práticas e Clean Code](12-Boas-Praticas-e-Clean-Code.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](10-Construindo-API-REST-ASPNET-Core.md) · [📚 Índice](00-Index.md) · [Próximo ➡](12-Boas-Praticas-e-Clean-Code.md)
+> <br>Anterior: _Capítulo 10 — Construindo uma API REST com ASP.NET Core_
+> <br>Próximo: _Capítulo 12 — Boas Práticas e Clean Code_

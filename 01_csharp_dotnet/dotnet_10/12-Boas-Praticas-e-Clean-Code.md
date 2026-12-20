@@ -1,10 +1,56 @@
 ﻿# Capítulo 12 — Boas Práticas e Clean Code
 
+> 🧭 **Navegação:** [⬅ Anterior](11-Arquitetura-Controllers-Services-DTOs-Models.md) · [📚 Índice](00-Index.md) · [Próximo ➡](13-Entity-Framework-Core-e-PostgreSQL.md)
+> <br>Anterior: _Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models_
+> <br>Próximo: _Capítulo 13 — Entity Framework Core e PostgreSQL_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [12.1 O que é Clean Code?](#121-o-que-é-clean-code)
+- [12.2 Nomes — a regra mais importante](#122-nomes--a-regra-mais-importante)
+  - [12.2.1 Nomes descritivos](#1221-nomes-descritivos)
+  - [12.2.2 Convenções em C#](#1222-convenções-em-c)
+  - [12.2.3 Verbo para método, substantivo para classe/atributo](#1223-verbo-para-método-substantivo-para-classeatributo)
+  - [12.2.4 Evite abreviações enigmáticas](#1224-evite-abreviações-enigmáticas)
+- [12.3 Funções (métodos) curtas](#123-funções-métodos-curtas)
+  - [12.3.1 Faça uma coisa só](#1231-faça-uma-coisa-só)
+  - [12.3.2 Poucos parâmetros](#1232-poucos-parâmetros)
+  - [12.3.3 Nível de abstração consistente](#1233-nível-de-abstração-consistente)
+- [12.4 SRP — Single Responsibility Principle](#124-srp--single-responsibility-principle)
+  - [12.4.1 Anti-exemplo](#1241-anti-exemplo)
+  - [12.4.2 Refatorado](#1242-refatorado)
+- [12.5 DRY — Don't Repeat Yourself](#125-dry--dont-repeat-yourself)
+  - [12.5.1 Anti-exemplo](#1251-anti-exemplo)
+  - [12.5.2 Refatorado](#1252-refatorado)
+- [12.6 KISS — Keep It Simple, Stupid](#126-kiss--keep-it-simple-stupid)
+  - [12.6.1 Princípio](#1261-princípio)
+- [12.7 YAGNI — You Aren't Gonna Need It](#127-yagni--you-arent-gonna-need-it)
+- [12.8 Comentários: use com sabedoria](#128-comentários-use-com-sabedoria)
+- [12.9 Tratamento de erros](#129-tratamento-de-erros)
+  - [12.9.1 Use exceções para erros excepcionais](#1291-use-exceções-para-erros-excepcionais)
+  - [12.9.2 Não engula exceções silenciosamente](#1292-não-engula-exceções-silenciosamente)
+  - [12.9.3 Crie exceções específicas quando fizer sentido](#1293-crie-exceções-específicas-quando-fizer-sentido)
+- [12.10 Separação de responsabilidades em projeto](#1210-separação-de-responsabilidades-em-projeto)
+- [12.11 Organização de arquivos e pastas](#1211-organização-de-arquivos-e-pastas)
+- [12.12 Princípios SOLID — visão geral](#1212-princípios-solid--visão-geral)
+- [12.13 Code review e linting](#1213-code-review-e-linting)
+- [12.14 Por que pensar em manutenção?](#1214-por-que-pensar-em-manutenção)
+- [12.15 Checklist de qualidade antes de "fechar" código](#1215-checklist-de-qualidade-antes-de-fechar-código)
+- [12.16 Próximos passos na sua jornada](#1216-próximos-passos-na-sua-jornada)
+- [12.17 Resumo do capítulo](#1217-resumo-do-capítulo)
+- [12.18 Exercícios finais](#1218-exercícios-finais)
+- [12.18.1 🎓 Encerramento](#12181--encerramento)
+
+
 > Programar é fácil. Programar **bem** é o que diferencia um profissional. Este capítulo traz princípios que vão te acompanhar a carreira inteira.
 
 ---
 
 ## 12.1 O que é Clean Code?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 **Clean Code** é um conjunto de práticas para escrever **código legível, simples e manutenível**. Vem do livro homônimo de Robert C. Martin ("Uncle Bob").
 
@@ -20,9 +66,11 @@ Você escreve uma função uma vez. Mas você (ou outros) vão ler aquela funç�
 
 ## 12.2 Nomes — a regra mais importante
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Bons nomes são **70% da legibilidade do código**.
 
-### Nomes descritivos
+### 12.2.1 Nomes descritivos
 
 ❌ Ruim:
 ```csharp
@@ -38,7 +86,7 @@ List<int> idsDeUsuariosAtivos;
 void EnviarEmailDeBoasVindas() {}
 ```
 
-### Convenções em C#
+### 12.2.2 Convenções em C#
 
 | Tipo | Convenção | Exemplo |
 |---|---|---|
@@ -49,7 +97,7 @@ void EnviarEmailDeBoasVindas() {}
 | Constantes | **PascalCase** ou MAIÚSCULAS | `MaxTentativas` |
 | Interfaces | Prefixo **`I`** | `IUsuarioService` |
 
-### Verbo para método, substantivo para classe/atributo
+### 12.2.3 Verbo para método, substantivo para classe/atributo
 
 ```csharp
 public class Usuario { }                     // substantivo
@@ -57,7 +105,7 @@ public bool EhMaiorDeIdade() { return ... }  // verbo
 public string Nome { get; set; }             // substantivo
 ```
 
-### Evite abreviações enigmáticas
+### 12.2.4 Evite abreviações enigmáticas
 
 ❌ `usrSvc`, `prdMgr`, `tmp`, `aux`
 ✅ `usuarioService`, `gerenciadorDeProdutos`
@@ -66,17 +114,19 @@ public string Nome { get; set; }             // substantivo
 
 ## 12.3 Funções (métodos) curtas
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > "**Funções devem ser pequenas. E menores que isso.**" — Uncle Bob
 
 **Regra prática:** se uma função não cabe na sua tela sem rolagem, ela é grande demais.
 
-### Faça uma coisa só
+### 12.3.1 Faça uma coisa só
 
 Se você usa "**E**" para descrever o que a função faz, ela está fazendo coisas demais:
 
 ❌ `ValidarEEnviarEmail()` → duas funções: `Validar` e `EnviarEmail`.
 
-### Poucos parâmetros
+### 12.3.2 Poucos parâmetros
 
 - 0 ou 1 parâmetro: ótimo.
 - 2: aceitável.
@@ -94,7 +144,7 @@ void CriarPedido(int idCliente, string endereco, string cidade,
 void CriarPedido(Pedido pedido) {}
 ```
 
-### Nível de abstração consistente
+### 12.3.3 Nível de abstração consistente
 
 Dentro de uma função, fique no **mesmo nível** de detalhe:
 
@@ -125,11 +175,13 @@ public void ProcessarPedido(Pedido p)
 
 ## 12.4 SRP — Single Responsibility Principle
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **Uma classe deve ter um, e apenas um, motivo para mudar.**
 
 Cada classe tem **uma responsabilidade**. Não misture.
 
-### Anti-exemplo
+### 12.4.1 Anti-exemplo
 
 ```csharp
 public class Usuario
@@ -144,7 +196,7 @@ public class Usuario
 
 Aqui `Usuario` tem **três motivos** para mudar: regras de negócio, banco e e-mail. Isso é SRP violado.
 
-### Refatorado
+### 12.4.2 Refatorado
 
 ```csharp
 public class Usuario { /* só dados */ }
@@ -158,11 +210,13 @@ public class UsuarioFormatter { string ParaHtml(Usuario u); }
 
 ## 12.5 DRY — Don't Repeat Yourself
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **Cada pedaço de conhecimento deve existir em um único lugar.**
 
 Se você está **copiando e colando código**, pare. Crie um método/classe.
 
-### Anti-exemplo
+### 12.5.1 Anti-exemplo
 
 ```csharp
 double precoFinalProduto1 = preco1 * 1.1 + 5;
@@ -170,7 +224,7 @@ double precoFinalProduto2 = preco2 * 1.1 + 5;
 double precoFinalProduto3 = preco3 * 1.1 + 5;
 ```
 
-### Refatorado
+### 12.5.2 Refatorado
 
 ```csharp
 double CalcularPrecoFinal(double preco) => preco * 1.1 + 5;
@@ -187,11 +241,13 @@ Agora se a fórmula mudar, você muda **um lugar**.
 
 ## 12.6 KISS — Keep It Simple, Stupid
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **A solução mais simples que funciona é a melhor.**
 
 Não invente complicações. Iniciantes muitas vezes querem mostrar serviço com padrões mirabolantes — e criam um **monstro**.
 
-### Princípio
+### 12.6.1 Princípio
 
 - Resista a abstrações prematuras.
 - Não crie interface se só haverá uma implementação no futuro previsível.
@@ -203,6 +259,8 @@ Não invente complicações. Iniciantes muitas vezes querem mostrar serviço com
 
 ## 12.7 YAGNI — You Aren't Gonna Need It
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > **Não implemente o que você acha que vai precisar. Implemente o que você precisa AGORA.**
 
 Cada linha de código não escrita é uma linha sem bug. Adicione recursos quando o requisito **realmente aparecer**.
@@ -210,6 +268,8 @@ Cada linha de código não escrita é uma linha sem bug. Adicione recursos quand
 ---
 
 ## 12.8 Comentários: use com sabedoria
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ❌ Comentário **óbvio**:
 ```csharp
@@ -236,7 +296,9 @@ Thread.Sleep(200);
 
 ## 12.9 Tratamento de erros
 
-### Use exceções para erros excepcionais
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 12.9.1 Use exceções para erros excepcionais
 
 Não use exceção para fluxo normal:
 
@@ -258,7 +320,7 @@ public Usuario? Buscar(int id) { ... }
 // retornar null para "não encontrado" é normal
 ```
 
-### Não engula exceções silenciosamente
+### 12.9.2 Não engula exceções silenciosamente
 
 ❌
 ```csharp
@@ -276,7 +338,7 @@ catch (Exception ex)
 }
 ```
 
-### Crie exceções específicas quando fizer sentido
+### 12.9.3 Crie exceções específicas quando fizer sentido
 
 ```csharp
 public class SaldoInsuficienteException : Exception
@@ -290,6 +352,8 @@ Permite tratar o erro com precisão lá em cima.
 ---
 
 ## 12.10 Separação de responsabilidades em projeto
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Já vimos no Capítulo 11. Reforçando:
 
@@ -307,6 +371,8 @@ Já vimos no Capítulo 11. Reforçando:
 
 ## 12.11 Organização de arquivos e pastas
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Uma classe por arquivo.** Nome do arquivo = nome da classe.
 - **Pastas por responsabilidade** (ou por feature em projetos grandes).
 - **Nomes consistentes** — escolha um padrão (português ou inglês) e mantenha.
@@ -315,6 +381,8 @@ Já vimos no Capítulo 11. Reforçando:
 ---
 
 ## 12.12 Princípios SOLID — visão geral
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Cinco princípios que guiam código orientado a objetos:
 
@@ -332,6 +400,8 @@ Cinco princípios que guiam código orientado a objetos:
 
 ## 12.13 Code review e linting
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Revise o código de outros** e **peça revisão do seu**. É como aprendemos.
 - Use **EditorConfig** para padronizar formatação no projeto.
 - O **C# Dev Kit** já avisa muitos problemas no VS Code.
@@ -340,6 +410,8 @@ Cinco princípios que guiam código orientado a objetos:
 ---
 
 ## 12.14 Por que pensar em manutenção?
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Estudos mostram que **70-80% do custo** de um software ao longo da vida é em **manutenção**, não em construção.
 
@@ -351,6 +423,8 @@ Quando você escreve uma função feia agora porque "está com pressa", você es
 ---
 
 ## 12.15 Checklist de qualidade antes de "fechar" código
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Antes de considerar uma feature pronta, pergunte-se:
 
@@ -371,6 +445,8 @@ Antes de considerar uma feature pronta, pergunte-se:
 
 ## 12.16 Próximos passos na sua jornada
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Ao terminar essa apostila, você está pronto para mergulhar em:
 
 1. **Entity Framework Core** — para acessar bancos de dados de verdade.
@@ -389,6 +465,8 @@ A apostila te deu **a base sólida**. O resto se constrói **fazendo**.
 
 ## 12.17 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - Bons **nomes** são tudo.
 - **Funções curtas**, fazendo **uma coisa**, com **poucos parâmetros**.
 - **SRP, DRY, KISS, YAGNI** — internalize.
@@ -401,6 +479,8 @@ A apostila te deu **a base sólida**. O resto se constrói **fazendo**.
 
 ## 12.18 Exercícios finais
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Pegue um código antigo seu (ou de exemplo) e **renomeie variáveis** com nomes descritivos.
 2. Identifique uma função grande e **divida em funções menores**.
 3. Procure **código duplicado** em um projeto seu e refatore.
@@ -410,7 +490,9 @@ A apostila te deu **a base sólida**. O resto se constrói **fazendo**.
 
 ---
 
-## 🎓 Encerramento
+## 12.18.1 🎓 Encerramento
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Parabéns! Se você chegou aqui — leu, praticou, fez os exercícios — você **deixou de ser iniciante** em backend com C#.
 
@@ -424,8 +506,13 @@ A jornada está só começando — e o caminho é divertido. Boa sorte!
 
 ---
 
-⬅️ **Voltar ao[Sumário](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/00-Index.md))**
+⬅️ **Voltar ao[Sumário](00-Index.md)**
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](11-Arquitetura-Controllers-Services-DTOs-Models.md) · [📚 Índice](00-Index.md) · [Próximo ➡](13-Entity-Framework-Core-e-PostgreSQL.md)
+> <br>Anterior: _Capítulo 11 — Arquitetura: Controllers, Services, DTOs e Models_
+> <br>Próximo: _Capítulo 13 — Entity Framework Core e PostgreSQL_
