@@ -4,7 +4,17 @@ aliases: [Checklist migração Supabase]
 tags: [supabase, checklist, migracao]
 ---
 
-# Checklist Supabase
+# 10.3 Checklist Supabase
+
+> 🧭 **Navegação:** [⬅ Anterior](02-COLA-SQL.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../11-SUPABASE/00-SUPABASE-INICIO.md)
+> <br>Anterior: _10.2 Cola SQL_
+> <br>Próximo: _11.0 ☁️ Módulo Supabase — Levando a Padaria para a nuvem_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+
 
 Módulo completo: [[00-SUPABASE-INICIO]]
 
@@ -29,3 +39,9 @@ Depois de migrar:
 - [ ] RLS ligado em todas as tabelas? ([[08-SEGURANCA-RLS]])
 - [ ] Senha em `.env` e `.env` no `.gitignore`?
 - [ ] Chave `secret` fora do front-end e do Git?
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](02-COLA-SQL.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../11-SUPABASE/00-SUPABASE-INICIO.md)
+> <br>Anterior: _10.2 Cola SQL_
+> <br>Próximo: _11.0 ☁️ Módulo Supabase — Levando a Padaria para a nuvem_

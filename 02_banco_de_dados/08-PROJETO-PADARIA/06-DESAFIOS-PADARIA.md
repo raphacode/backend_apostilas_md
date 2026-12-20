@@ -1,4 +1,14 @@
-# Desafios da Padaria
+# 8.6 Desafios da Padaria
+
+> 🧭 **Navegação:** [⬅ Anterior](05-GROUP-BY-RELATORIOS.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../09-EXERCICIOS/00-LISTA-DE-EXERCICIOS.md)
+> <br>Anterior: _8.5 Relatórios da Padaria_
+> <br>Próximo: _9.0 Exercícios_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+
 
 - [ ] Criar 20 clientes.
 - [ ] Criar 5 categorias.
@@ -18,3 +28,9 @@
 - [ ] Testar `COMMIT`.
 - [ ] Testar violação de FK.
 - [ ] Testar `ON DELETE CASCADE` em um pedido de teste.
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](05-GROUP-BY-RELATORIOS.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../09-EXERCICIOS/00-LISTA-DE-EXERCICIOS.md)
+> <br>Anterior: _8.5 Relatórios da Padaria_
+> <br>Próximo: _9.0 Exercícios_

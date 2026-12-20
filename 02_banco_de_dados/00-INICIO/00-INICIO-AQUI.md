@@ -3,12 +3,24 @@ title: Apostila Completa PostgreSQL
 tags: [postgres, sql, banco-de-dados, obsidian]
 ---
 
-# 🐘 Apostila Completa PostgreSQL
+# 0.0 🐘 Apostila Completa PostgreSQL
+
+> 🧭 **Navegação:** ⬅ Início · [📚 Índice](../INDICE.md) · [Próximo ➡](01-MAPA-GERAL.md)
+> <br>Próximo: _0.1 🧠 Mapa Geral_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [0.0.1 Caminho](#001-caminho)
+
 
 > [!INFO]
-> Trilha completa para leigos, usando PostgreSQL + pgAdmin Query Tool, primeiro no banco `loja` e depois em um projeto completo de **Padaria**.
+> Trilha completa para iniciantes, usando PostgreSQL + pgAdmin Query Tool, primeiro no banco `loja` e depois em um projeto completo de **Padaria**.
 
-## Caminho
+## 0.0.1 Caminho
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 1. [[01-MAPA-GERAL]]
 2. [[3-Apostilas/database/postgreSQL/01-Fundamentos/01-O-QUE-E-BANCO-DE-DADOS]]
 3. [[01-POSTGRESQL-E-PGADMIN]]
@@ -22,3 +34,8 @@ tags: [postgres, sql, banco-de-dados, obsidian]
 
 > [!CAUTION]
 > `UPDATE`, `DELETE`, `TRUNCATE` e `DROP` podem causar perda massiva de dados. Sempre confira o banco, o `WHERE` e as dependências.
+
+---
+
+> 🧭 **Navegação:** ⬅ Início · [📚 Índice](../INDICE.md) · [Próximo ➡](01-MAPA-GERAL.md)
+> <br>Próximo: _0.1 🧠 Mapa Geral_

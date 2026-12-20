@@ -1,4 +1,15 @@
-# Popular completamente o banco `loja`
+# 7.5 Popular completamente o banco `loja`
+
+> 🧭 **Navegação:** [⬅ Anterior](04-TABELA-ITENS-PEDIDO.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](06-CONSULTAS-LOJA.md)
+> <br>Anterior: _7.4 Tabela itens_pedido_
+> <br>Próximo: _7.6 Consultas do banco loja_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [7.5.1 Conferência](#751-conferência)
+
 
 > [!WARNING]
 > Script para banco de aula. Ele apaga os dados existentes e reinicia os IDs.
@@ -127,7 +138,9 @@ INNER JOIN produtos AS produto
 COMMIT;
 ```
 
-## Conferência
+## 7.5.1 Conferência
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 -- A consulta de conferência conta quantos registros foram criados em cada tabela.
 SELECT
@@ -136,3 +149,9 @@ SELECT
     (SELECT COUNT(*) FROM pedidos) AS total_pedidos,
     (SELECT COUNT(*) FROM itens_pedido) AS total_itens_pedido;
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](04-TABELA-ITENS-PEDIDO.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](06-CONSULTAS-LOJA.md)
+> <br>Anterior: _7.4 Tabela itens_pedido_
+> <br>Próximo: _7.6 Consultas do banco loja_

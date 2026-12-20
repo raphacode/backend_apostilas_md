@@ -1,17 +1,67 @@
 # Capítulo 3 — Lógica de Programação com C#
 
+> 🧭 **Navegação:** [⬅ Anterior](02-CSharp-e-DotNet-Primeiros-Passos.md) · [📚 Índice](00-Index.md) · [Próximo ➡](04-Metodos-e-Modularizacao.md)
+> <br>Anterior: _Capítulo 2 — C# e .NET: Primeiros Passos_
+> <br>Próximo: _Capítulo 4 — Métodos e Modularização_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [3.1 O que é uma variável?](#31-o-que-é-uma-variável)
+  - [3.1.1 Declarando variáveis em C#](#311-declarando-variáveis-em-c)
+  - [3.1.2 Regras para nomear variáveis](#312-regras-para-nomear-variáveis)
+  - [3.1.3 Atribuição vs. comparação](#313-atribuição-vs-comparação)
+- [3.2 Tipos de dados primitivos](#32-tipos-de-dados-primitivos)
+  - [3.2.1 Pegadinhas importantes](#321-pegadinhas-importantes)
+  - [3.2.2 `var` — deixar o compilador descobrir](#322-var--deixar-o-compilador-descobrir)
+- [3.3 Constantes](#33-constantes)
+- [3.4 Operadores](#34-operadores)
+  - [3.4.1 Operadores aritméticos](#341-operadores-aritméticos)
+  - [3.4.2 Operadores de atribuição](#342-operadores-de-atribuição)
+  - [3.4.3 Operadores de comparação](#343-operadores-de-comparação)
+  - [3.4.4 Operadores lógicos](#344-operadores-lógicos)
+  - [3.4.5 Concatenação de strings](#345-concatenação-de-strings)
+- [3.5 Estruturas condicionais (`if`/`else`)](#35-estruturas-condicionais-ifelse)
+  - [3.5.1 `if` simples](#351-if-simples)
+  - [3.5.2 `if` / `else`](#352-if--else)
+  - [3.5.3 `if` / `else if` / `else`](#353-if--else-if--else)
+  - [3.5.4 Boas práticas](#354-boas-práticas)
+  - [3.5.5 Operador ternário](#355-operador-ternário)
+- [3.6 `switch` — quando há muitas opções](#36-switch--quando-há-muitas-opções)
+  - [3.6.1 `switch` expression (forma moderna)](#361-switch-expression-forma-moderna)
+- [3.7 Laços de repetição (loops)](#37-laços-de-repetição-loops)
+  - [3.7.1 `while` — enquanto a condição for verdadeira](#371-while--enquanto-a-condição-for-verdadeira)
+  - [3.7.2 `do/while` — executa pelo menos uma vez](#372-dowhile--executa-pelo-menos-uma-vez)
+  - [3.7.3 `for` — quando você sabe quantas vezes vai repetir](#373-for--quando-você-sabe-quantas-vezes-vai-repetir)
+  - [3.7.4 `foreach` — percorrer uma coleção](#374-foreach--percorrer-uma-coleção)
+  - [3.7.5 `break` e `continue`](#375-break-e-continue)
+  - [3.7.6 Cuidado com loops infinitos](#376-cuidado-com-loops-infinitos)
+- [3.8 Conversão entre tipos](#38-conversão-entre-tipos)
+  - [3.8.1 Conversão implícita (segura)](#381-conversão-implícita-segura)
+  - [3.8.2 Conversão explícita (cast)](#382-conversão-explícita-cast)
+  - [3.8.3 Convertendo string em número](#383-convertendo-string-em-número)
+  - [3.8.4 Convertendo número em string](#384-convertendo-número-em-string)
+- [3.9 Trabalhando com texto (`string`)](#39-trabalhando-com-texto-string)
+- [3.10 Programa completo de exemplo](#310-programa-completo-de-exemplo)
+- [3.11 Resumo do capítulo](#311-resumo-do-capítulo)
+- [3.12 Exercícios](#312-exercícios)
+
+
 > Neste capítulo você aprende a **pensar como programador**. Variáveis, decisões e repetições são a base de tudo.
 
 ---
 
 ## 3.1 O que é uma variável?
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Uma **variável** é um **espaço na memória** do computador onde guardamos uma informação para usar depois. Pense numa **caixinha com etiqueta**:
 
 - A **etiqueta** é o nome da variável (`nome`, `idade`, `preco`).
 - O **conteúdo** da caixinha é o valor (`"Maria"`, `25`, `19.90`).
 
-### Declarando variáveis em C#
+### 3.1.1 Declarando variáveis em C#
 
 ```csharp
 string nome = "Maria";
@@ -24,7 +74,7 @@ Em C#, você precisa **dizer o tipo** da variável (`string`, `int`, `double`, `
 
 > **Por que tipar é bom?** Porque o compilador pega muitos erros antes de o programa rodar. Se você tentar somar texto com número, ele avisa.
 
-### Regras para nomear variáveis
+### 3.1.2 Regras para nomear variáveis
 
 - Comece com letra ou `_` (não pode começar com número).
 - Não pode ter espaço nem acento.
@@ -39,7 +89,7 @@ int x = 25;
 int idadeDoUsuario = 25;
 ```
 
-### Atribuição vs. comparação
+### 3.1.3 Atribuição vs. comparação
 
 - `=` significa **"recebe"** (atribuição).
 - `==` significa **"é igual a?"** (comparação).
@@ -52,6 +102,8 @@ bool eMaiorDeIdade = idade == 18;   // é igual a?
 ---
 
 ## 3.2 Tipos de dados primitivos
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Os principais tipos em C#:
 
@@ -67,7 +119,7 @@ Os principais tipos em C#:
 | `string`   | Texto (vários caracteres)                            | `"olá"`         |
 | `DateTime` | Data e hora                                          | `DateTime.Now`  |
 
-### Pegadinhas importantes
+### 3.2.1 Pegadinhas importantes
 
 - `string` usa **aspas duplas**: `"texto"`. `char` usa **aspas simples**: `'a'`.
 - `double` aceita decimais com ponto, não vírgula: `19.90` (não `19,90`).
@@ -75,7 +127,7 @@ Os principais tipos em C#:
 - `decimal` precisa do sufixo `m`: `decimal preco = 19.90m;`.
 - `float` precisa do sufixo `f`: `float pi = 3.14f;`.
 
-### `var` — deixar o compilador descobrir
+### 3.2.2 `var` — deixar o compilador descobrir
 
 Você pode escrever:
 
@@ -90,6 +142,8 @@ O `var` é **prático**, mas só funciona quando você atribui um valor na hora.
 
 ## 3.3 Constantes
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Quando um valor **nunca vai mudar**, use `const`:
 
 ```csharp
@@ -103,7 +157,9 @@ Tente alterar uma constante e o compilador vai dar erro.
 
 ## 3.4 Operadores
 
-### Operadores aritméticos
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 3.4.1 Operadores aritméticos
 
 | Operador | Significado               | Exemplo  | Resultado |
 | -------- | ------------------------- | -------- | --------- |
@@ -115,7 +171,7 @@ Tente alterar uma constante e o compilador vai dar erro.
 
 > **Cuidado com a divisão de inteiros**: `7 / 2` em C# dá `3` (inteiro), não `3.5`. Para obter `3.5`, faça `7.0 / 2` ou `7 / 2.0`.
 
-### Operadores de atribuição
+### 3.4.2 Operadores de atribuição
 
 ```csharp
 int x = 10;
@@ -125,7 +181,7 @@ x *= 2;   // 24
 x /= 4;   // 6
 ```
 
-### Operadores de comparação
+### 3.4.3 Operadores de comparação
 
 | Operador | Significado    |
 | -------- | -------------- |
@@ -138,7 +194,7 @@ x /= 4;   // 6
 
 Sempre retornam `true` ou `false`.
 
-### Operadores lógicos
+### 3.4.4 Operadores lógicos
 
 | Operador | Significado                        |
 | -------- | ---------------------------------- |
@@ -152,7 +208,7 @@ bool temCNH = true;
 bool podeDirigir = maiorDeIdade && temCNH;   // true só se ambos
 ```
 
-### Concatenação de strings
+### 3.4.5 Concatenação de strings
 
 ```csharp
 string nome = "Maria";
@@ -168,9 +224,11 @@ string saudacao2 = $"Olá, {nome}!";
 
 ## 3.5 Estruturas condicionais (`if`/`else`)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Condicionais são o jeito de o programa **tomar decisões**.
 
-### `if` simples
+### 3.5.1 `if` simples
 
 ```csharp
 int idade = 20;
@@ -183,7 +241,7 @@ if (idade >= 18)
 
 A condição vai **entre parênteses**. O bloco que executa vai **entre chaves**.
 
-### `if` / `else`
+### 3.5.2 `if` / `else`
 
 ```csharp
 if (idade >= 18)
@@ -196,7 +254,7 @@ else
 }
 ```
 
-### `if` / `else if` / `else`
+### 3.5.3 `if` / `else if` / `else`
 
 ```csharp
 int nota = 75;
@@ -219,12 +277,12 @@ else
 }
 ```
 
-### Boas práticas
+### 3.5.4 Boas práticas
 
 - **Sempre** use chaves `{ }`, mesmo para um único comando. Evita bugs.
 - Não aninhe muitos `if`s. Se passar de 2 ou 3 níveis, há algo errado.
 
-### Operador ternário
+### 3.5.5 Operador ternário
 
 Forma curta de um `if/else` simples:
 
@@ -237,6 +295,8 @@ Lê-se: *"se idade ≥ 18, então `Maior`, senão `Menor`."*
 ---
 
 ## 3.6 `switch` — quando há muitas opções
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Quando você compara **uma variável com vários valores**, prefira `switch`:
 
@@ -264,7 +324,7 @@ switch (dia)
 - `break` é **obrigatório** ao final de cada caso.
 - `default` é o "senão" (executa se nenhum caso bate).
 
-### `switch` expression (forma moderna)
+### 3.6.1 `switch` expression (forma moderna)
 
 ```csharp
 string mensagem = dia switch
@@ -282,9 +342,11 @@ Mais limpo. Você verá muito em código moderno.
 
 ## 3.7 Laços de repetição (loops)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Quando precisamos **repetir** uma ação várias vezes, usamos **loops**.
 
-### `while` — enquanto a condição for verdadeira
+### 3.7.1 `while` — enquanto a condição for verdadeira
 
 ```csharp
 int contador = 1;
@@ -296,7 +358,7 @@ while (contador <= 5)
 }
 ```
 
-### `do/while` — executa pelo menos uma vez
+### 3.7.2 `do/while` — executa pelo menos uma vez
 
 ```csharp
 int numero;
@@ -311,7 +373,7 @@ while (numero < 1 || numero > 10);
 
 A condição é checada **depois** da primeira execução.
 
-### `for` — quando você sabe quantas vezes vai repetir
+### 3.7.3 `for` — quando você sabe quantas vezes vai repetir
 
 ```csharp
 for (int i = 0; i < 5; i++)
@@ -328,7 +390,7 @@ Quebrando o `for`:
 
 > `i++` é o mesmo que `i = i + 1`. Outros: `i--` (decrementa), `i += 2` (incrementa de 2 em 2).
 
-### `foreach` — percorrer uma coleção
+### 3.7.4 `foreach` — percorrer uma coleção
 
 ```csharp
 string[] nomes = { "Maria", "João", "Ana" };
@@ -341,7 +403,7 @@ foreach (string nome in nomes)
 
 **Sempre que possível, prefira `foreach` a `for`** ao percorrer coleções. É mais legível.
 
-### `break` e `continue`
+### 3.7.5 `break` e `continue`
 
 - `break` — **sai** do loop imediatamente.
 - `continue` — **pula** para a próxima iteração.
@@ -356,7 +418,7 @@ for (int i = 1; i <= 10; i++)
 // Saída: 1, 3
 ```
 
-### Cuidado com loops infinitos
+### 3.7.6 Cuidado com loops infinitos
 
 ```csharp
 while (true)
@@ -371,23 +433,25 @@ Sempre garanta que a condição **vai eventualmente ficar falsa**.
 
 ## 3.8 Conversão entre tipos
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Às vezes você precisa **converter** um tipo em outro.
 
-### Conversão implícita (segura)
+### 3.8.1 Conversão implícita (segura)
 
 ```csharp
 int x = 10;
 double y = x;   // tudo bem, int cabe em double
 ```
 
-### Conversão explícita (cast)
+### 3.8.2 Conversão explícita (cast)
 
 ```csharp
 double pi = 3.14;
 int aproximado = (int)pi;   // vira 3 (perde os decimais!)
 ```
 
-### Convertendo string em número
+### 3.8.3 Convertendo string em número
 
 ```csharp
 string textoIdade = "25";
@@ -407,7 +471,7 @@ else
 
 > Use `TryParse` quando o valor vem do usuário. Ele **não quebra** se o usuário digitar besteira.
 
-### Convertendo número em string
+### 3.8.4 Convertendo número em string
 
 ```csharp
 int idade = 25;
@@ -417,6 +481,8 @@ string texto = idade.ToString();
 ---
 
 ## 3.9 Trabalhando com texto (`string`)
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 `string` tem dezenas de métodos úteis. Os mais usados:
 
@@ -439,6 +505,8 @@ nome.Substring(0, 5);     // "Maria"
 ---
 
 ## 3.10 Programa completo de exemplo
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 Console.WriteLine("=== Calculadora de IMC ===");
@@ -477,6 +545,8 @@ else
 
 ## 3.11 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Variáveis** guardam valores; cada uma tem um **tipo**.
 - **Operadores** fazem contas, comparações e combinações lógicas.
 - **`if/else`** toma decisões. **`switch`** lida com muitos casos.
@@ -487,6 +557,8 @@ else
 
 ## 3.12 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Faça um programa que peça dois números e mostre **soma, subtração, multiplicação e divisão**.
 2. Faça um programa que peça a idade e diga se a pessoa é **criança (0-12), adolescente (13-17), adulto (18-59) ou idoso (60+)**.
 3. Faça um programa que imprima a **tabuada de um número** digitado pelo usuário (de 1 a 10).
@@ -496,8 +568,13 @@ else
 
 ---
 
-➡️ **Próximo capítulo:** [Capítulo 4 — Métodos e Modularização](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/04-Metodos-e-Modularizacao.md)
+➡️ **Próximo capítulo:** [Capítulo 4 — Métodos e Modularização](04-Metodos-e-Modularizacao.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](02-CSharp-e-DotNet-Primeiros-Passos.md) · [📚 Índice](00-Index.md) · [Próximo ➡](04-Metodos-e-Modularizacao.md)
+> <br>Anterior: _Capítulo 2 — C# e .NET: Primeiros Passos_
+> <br>Próximo: _Capítulo 4 — Métodos e Modularização_

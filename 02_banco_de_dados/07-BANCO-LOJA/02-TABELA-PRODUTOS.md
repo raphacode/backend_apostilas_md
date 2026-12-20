@@ -1,4 +1,14 @@
-# Tabela `produtos`
+# 7.2 Tabela `produtos`
+
+> 🧭 **Navegação:** [⬅ Anterior](01-TABELA-CLIENTES.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](03-TABELA-PEDIDOS.md)
+> <br>Anterior: _7.1 Tabela clientes_
+> <br>Próximo: _7.3 Tabela pedidos_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+
 
 ```sql
 CREATE TABLE produtos (
@@ -16,3 +26,9 @@ Regras:
 - estoque obrigatório e não negativo;
 - ativo começa `true`;
 - data automática.
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](01-TABELA-CLIENTES.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](03-TABELA-PEDIDOS.md)
+> <br>Anterior: _7.1 Tabela clientes_
+> <br>Próximo: _7.3 Tabela pedidos_

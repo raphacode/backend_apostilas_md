@@ -1,21 +1,49 @@
 # Capítulo 4 — Métodos e Modularização
 
+> 🧭 **Navegação:** [⬅ Anterior](03-Logica-de-Programacao-com-CSharp.md) · [📚 Índice](00-Index.md) · [Próximo ➡](05-Colecoes-Array-List-IEnumerable.md)
+> <br>Anterior: _Capítulo 3 — Lógica de Programação com C#_
+> <br>Próximo: _Capítulo 5 — Coleções: Arrays, List e IEnumerable_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [4.1 O que é um método?](#41-o-que-é-um-método)
+  - [4.1.1 Por que usar métodos?](#411-por-que-usar-métodos)
+  - [4.1.2 Comparação cotidiana](#412-comparação-cotidiana)
+- [4.2 Anatomia de um método](#42-anatomia-de-um-método)
+  - [4.2.1 Chamando o método](#421-chamando-o-método)
+- [4.3 Métodos sem retorno (`void`)](#43-métodos-sem-retorno-void)
+- [4.4 Múltiplos parâmetros e nomeados](#44-múltiplos-parâmetros-e-nomeados)
+- [4.5 Parâmetros opcionais (com valores padrão)](#45-parâmetros-opcionais-com-valores-padrão)
+- [4.6 Sobrecarga de métodos (overloading)](#46-sobrecarga-de-métodos-overloading)
+- [4.7 Escopo de variáveis](#47-escopo-de-variáveis)
+- [4.8 Passagem por valor vs. por referência](#48-passagem-por-valor-vs-por-referência)
+- [4.9 Boas práticas de métodos](#49-boas-práticas-de-métodos)
+  - [4.9.1 Exemplo: refatorando](#491-exemplo-refatorando)
+- [4.10 Programa de exemplo completo](#410-programa-de-exemplo-completo)
+- [4.11 Resumo do capítulo](#411-resumo-do-capítulo)
+- [4.12 Exercícios](#412-exercícios)
+
+
 > "Não se repita." Métodos são a primeira ferramenta que você aprende para escrever **código limpo e reutilizável**.
 
 ---
 
 ## 4.1 O que é um método?
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Um **método** é um **bloco de código com nome** que executa uma tarefa específica. Você pode "chamá-lo" sempre que precisar dessa tarefa.
 
-### Por que usar métodos?
+### 4.1.1 Por que usar métodos?
 
 - **Evita repetição**: escreva uma vez, use cem vezes.
 - **Organiza**: cada método faz **uma coisa**, com nome claro.
 - **Facilita correção**: se há um bug, você corrige em **um lugar** só.
 - **Facilita teste**: dá pra testar cada método isoladamente.
 
-### Comparação cotidiana
+### 4.1.2 Comparação cotidiana
 
 Pense em uma receita de bolo:
 
@@ -25,6 +53,8 @@ Pense em uma receita de bolo:
 ---
 
 ## 4.2 Anatomia de um método
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 public static int Somar(int a, int b)
@@ -44,7 +74,7 @@ public static int Somar(int a, int b)
 | `{ ... }` | O **corpo** — o que o método faz. |
 | `return resultado;` | **Devolve** um valor para quem chamou o método. |
 
-### Chamando o método
+### 4.2.1 Chamando o método
 
 ```csharp
 int total = Somar(3, 5);
@@ -60,6 +90,8 @@ Console.WriteLine(total); // 8
 ---
 
 ## 4.3 Métodos sem retorno (`void`)
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Quando o método **não devolve nada**, o tipo de retorno é `void`:
 
@@ -78,6 +110,8 @@ DarBomDia("Maria");
 ---
 
 ## 4.4 Múltiplos parâmetros e nomeados
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 public static double CalcularPreco(double preco, double desconto, double imposto)
@@ -98,6 +132,8 @@ Argumentos nomeados deixam o código **muito mais claro**, especialmente quando 
 
 ## 4.5 Parâmetros opcionais (com valores padrão)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```csharp
 public static void EnviarEmail(string para, string assunto = "Sem assunto")
 {
@@ -117,6 +153,8 @@ Parâmetros com valor padrão **devem vir por último** na lista.
 
 ## 4.6 Sobrecarga de métodos (overloading)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 C# permite **vários métodos com o mesmo nome**, desde que tenham **parâmetros diferentes** (em quantidade ou tipo):
 
 ```csharp
@@ -132,6 +170,8 @@ O compilador escolhe a versão correta com base nos argumentos passados.
 ---
 
 ## 4.7 Escopo de variáveis
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 **Escopo** é onde uma variável **existe** e pode ser usada.
 
@@ -157,6 +197,8 @@ public static void Exemplo()
 ---
 
 ## 4.8 Passagem por valor vs. por referência
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Por padrão, em C#, os tipos primitivos são passados **por valor** — uma **cópia** é entregue ao método.
 
@@ -191,6 +233,8 @@ Console.WriteLine(n); // 10
 
 ## 4.9 Boas práticas de métodos
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. **Um método deve fazer uma única coisa** (e fazê-la bem).
 2. **Nome verbal e descritivo**: `CalcularDesconto`, `EnviarEmail`, `BuscarUsuario`.
 3. **Métodos curtos**: idealmente, cabem na tela sem rolar (até ~20 linhas).
@@ -198,7 +242,7 @@ Console.WriteLine(n); // 10
 5. **Não modifique parâmetros** sem necessidade. Deixe-os "imutáveis" sempre que puder.
 6. **Retorne em vez de imprimir** quando possível. Métodos que `WriteLine` são difíceis de testar.
 
-### Exemplo: refatorando
+### 4.9.1 Exemplo: refatorando
 
 ❌ **Ruim**:
 
@@ -241,6 +285,8 @@ Cada método faz **uma coisa**, tem nome **claro** e é **reutilizável**.
 
 ## 4.10 Programa de exemplo completo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```csharp
 Console.WriteLine("=== Conversor de Temperatura ===");
 
@@ -276,6 +322,8 @@ static double CelsiusParaKelvin(double celsius)
 
 ## 4.11 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Métodos** organizam o código em pedaços reutilizáveis.
 - Têm **tipo de retorno**, **nome**, **parâmetros** e **corpo**.
 - `void` indica que o método não retorna nada.
@@ -286,6 +334,8 @@ static double CelsiusParaKelvin(double celsius)
 
 ## 4.12 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie um método `EhPar(int numero)` que retorna `true` se for par, `false` se ímpar.
 2. Crie um método `CalcularMedia(double[] notas)` que retorna a média de um array de notas.
 3. Crie um método `EhMaiorDeIdade(int idade)` que retorna `bool`.
@@ -294,8 +344,13 @@ static double CelsiusParaKelvin(double celsius)
 
 ---
 
-➡️ **Próximo capítulo:** [Capítulo 5 — Coleções: Arrays, List e IEnumerable](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/05-Colecoes-Array-List-IEnumerable.md)
+➡️ **Próximo capítulo:** [Capítulo 5 — Coleções: Arrays, List e IEnumerable](05-Colecoes-Array-List-IEnumerable.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](03-Logica-de-Programacao-com-CSharp.md) · [📚 Índice](00-Index.md) · [Próximo ➡](05-Colecoes-Array-List-IEnumerable.md)
+> <br>Anterior: _Capítulo 3 — Lógica de Programação com C#_
+> <br>Próximo: _Capítulo 5 — Coleções: Arrays, List e IEnumerable_

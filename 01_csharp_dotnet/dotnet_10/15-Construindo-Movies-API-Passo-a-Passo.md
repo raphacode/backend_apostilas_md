@@ -1,5 +1,69 @@
 # Capítulo 15 — Construindo a Movies.API Passo a Passo
 
+> 🧭 **Navegação:** [⬅ Anterior](14-Autenticacao-JWT.md) · [📚 Índice](00-Index.md) · Fim ➡
+> <br>Anterior: _Capítulo 14 — Autenticação com JWT_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [15.1 O que vamos construir](#151-o-que-vamos-construir)
+  - [15.1.1 Stack](#1511-stack)
+- [15.2 Princípio fundamental: ordem de criação](#152-princípio-fundamental-ordem-de-criação)
+- [15.3 Pré-requisitos](#153-pré-requisitos)
+  - [15.3.1 Comece por aqui: links oficiais](#1531-comece-por-aqui-links-oficiais)
+  - [15.3.2 Antes de instalar](#1532-antes-de-instalar)
+  - [15.3.3 Instalando e configurando o Visual Studio Community](#1533-instalando-e-configurando-o-visual-studio-community)
+  - [15.3.4 Instalando e verificando os SDKs do .NET 8 e do .NET 10](#1534-instalando-e-verificando-os-sdks-do-net-8-e-do-net-10)
+  - [15.3.5 Instalando o PostgreSQL na porta 5432](#1535-instalando-o-postgresql-na-porta-5432)
+  - [15.3.6 Conferindo o serviço e configurando o pgAdmin 4](#1536-conferindo-o-serviço-e-configurando-o-pgadmin-4)
+  - [15.3.7 Verificação final da preparação](#1537-verificação-final-da-preparação)
+- [15.4 Criando o projeto](#154-criando-o-projeto)
+  - [15.4.1 🅰️ Opção A — Pelo Visual Studio (recomendado para iniciantes)](#1541--opção-a--pelo-visual-studio-recomendado-para-iniciantes)
+  - [15.4.2 🅱️ Opção B — Pelo terminal (CLI)](#1542--opção-b--pelo-terminal-cli)
+  - [15.4.3 🛠️ Criando pastas no Visual Studio](#1543--criando-pastas-no-visual-studio)
+  - [15.4.4 Estrutura final que vamos construir](#1544-estrutura-final-que-vamos-construir)
+- [15.4.1 ✅ Passo 1 — `Controllers/HealthCheck.cs`](#1541--passo-1--controllershealthcheckcs)
+  - [15.4.1.1 🧪 Teste **agora**, antes de continuar](#15411--teste-agora-antes-de-continuar)
+- [15.4.2 ✅ Passo 2 — `Models/Movie.cs`](#1542--passo-2--modelsmoviecs)
+- [15.4.3 ✅ Passo 3 — `Models/User.cs`](#1543--passo-3--modelsusercs)
+- [15.4.4 ✅ Passo 4 — `Models/Login.cs`](#1544--passo-4--modelslogincs)
+- [15.4.5 ✅ Passo 5 — `Request/Movies/MovieCreateRequest.cs`](#1545--passo-5--requestmoviesmoviecreaterequestcs)
+- [15.4.6 ✅ Passo 6 — `Request/Movies/MovieUpdateRequest.cs`](#1546--passo-6--requestmoviesmovieupdaterequestcs)
+- [15.4.7 ✅ Passo 7 — `Request/Users/UserCreateRequest.cs`](#1547--passo-7--requestusersusercreaterequestcs)
+- [15.4.8 ✅ Passo 8 — `Request/Users/UserUpdateRequest.cs`](#1548--passo-8--requestusersuserupdaterequestcs)
+- [15.4.9 ✅ Passo 9 — `Request/Authentication/AuthRequest.cs`](#1549--passo-9--requestauthenticationauthrequestcs)
+- [15.4.10 ✅ Passo 10 — `Encrypt/PasswordEncryptor.cs`](#15410--passo-10--encryptpasswordencryptorcs)
+- [15.4.11 ✅ Passo 11 — `Authentication/JwtSettings.cs`](#15411--passo-11--authenticationjwtsettingscs)
+- [15.4.12 ✅ Passo 12 — `appsettings.json`](#15412--passo-12--appsettingsjson)
+- [15.4.13 ✅ Passo 13 — `Mappings/MovieMap.cs`](#15413--passo-13--mappingsmoviemapcs)
+- [15.4.14 ✅ Passo 14 — `Mappings/UserMap.cs`](#15414--passo-14--mappingsusermapcs)
+- [15.4.15 ✅ Passo 15 — `Authentication/JwtAuthManager.cs`](#15415--passo-15--authenticationjwtauthmanagercs)
+- [15.4.16 ✅ Passo 16 — `DatabaseContext/DataContext.cs`](#15416--passo-16--databasecontextdatacontextcs)
+- [15.4.17 ✅ Passo 17 — Migrations](#15417--passo-17--migrations)
+- [15.4.18 ✅ Passo 18 — `Interfaces/Repository/IRepositoryMovie.cs`](#15418--passo-18--interfacesrepositoryirepositorymoviecs)
+- [15.4.19 ✅ Passo 19 — `Interfaces/Repository/IRepositoryUser.cs`](#15419--passo-19--interfacesrepositoryirepositoryusercs)
+- [15.4.20 ✅ Passo 20 — `Services/MovieService.cs`](#15420--passo-20--servicesmovieservicecs)
+- [15.4.21 ✅ Passo 21 — `Services/UserService.cs`](#15421--passo-21--servicesuserservicecs)
+- [15.4.22 ✅ Passo 22 — `Controllers/MovieController.cs`](#15422--passo-22--controllersmoviecontrollercs)
+- [15.4.23 ✅ Passo 23 — `Controllers/LoginController.cs`](#15423--passo-23--controllerslogincontrollercs)
+- [15.4.24 ✅ Passo 24 — `Controllers/UserController.cs`](#15424--passo-24--controllersusercontrollercs)
+- [15.4.25 ✅ Passo 25 — `Program.cs` (POR ÚLTIMO)](#15425--passo-25--programcs-por-último)
+- [15.5 Rodando a aplicação](#155-rodando-a-aplicação)
+- [15.6 Testando o fluxo completo](#156-testando-o-fluxo-completo)
+  - [15.6.1 Etapa 1 — Verifique o HealthCheck](#1561-etapa-1--verifique-o-healthcheck)
+  - [15.6.2 Etapa 2 — Crie um filme (público)](#1562-etapa-2--crie-um-filme-público)
+  - [15.6.3 Etapa 3 — Crie um usuário (problema do "ovo e galinha")](#1563-etapa-3--crie-um-usuário-problema-do-ovo-e-galinha)
+  - [15.6.4 Etapa 4 — Faça login](#1564-etapa-4--faça-login)
+  - [15.6.5 Etapa 5 — Use o token](#1565-etapa-5--use-o-token)
+- [15.7 Resumo da ordem de criação (cola rápida)](#157-resumo-da-ordem-de-criação-cola-rápida)
+- [15.8 Mapa de dependências (visual)](#158-mapa-de-dependências-visual)
+- [15.9 Erros comuns e soluções](#159-erros-comuns-e-soluções)
+- [15.10 Próximos passos](#1510-próximos-passos)
+- [15.11 Resumo do capítulo](#1511-resumo-do-capítulo)
+- [15.11.1 🎓 Parabéns!](#15111--parabéns)
+
+
 > Hora de juntar **TUDO**. Vamos construir, do zero ao deploy local, uma API completa de filmes com **PostgreSQL**, **Entity Framework Core**, **JWT**, **OpenAPI** e **Swagger UI**, exatamente na ordem que profissionais constroem.
 >
 > **Este capítulo é o projeto final da apostila.** Siga em ordem, sem pular nenhum passo.
@@ -8,6 +72,8 @@
 
 ## 15.1 O que vamos construir
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 A **Movies.API** terá:
 
 - **Domínio público**: CRUD de filmes (`Movie`).
@@ -15,7 +81,7 @@ A **Movies.API** terá:
 - **Login**: gera o JWT após validar usuário/senha.
 - **HealthCheck**: endpoint para verificar se a API está no ar.
 
-### Stack
+### 15.1.1 Stack
 
 - **.NET 10** + **C# 14**
 - **Entity Framework Core 10** + **PostgreSQL** (porta 5432)
@@ -27,6 +93,8 @@ A **Movies.API** terá:
 
 ## 15.2 Princípio fundamental: ordem de criação
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 > ⚠️ **Crie cada arquivo SOMENTE depois que tudo que ele depende já existir.**
 >
 > Os Controllers e o `Program.cs` ficam **por último**. Sempre.
@@ -36,6 +104,8 @@ Vamos seguir essa **ordem de 25 passos**. Cada arquivo é um passo. Não pule.
 ---
 
 ## 15.3 Pré-requisitos
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ### 15.3.1 Comece por aqui: links oficiais
 
@@ -316,11 +386,13 @@ Antes de começar, confirme:
 
 ## 15.4 Criando o projeto
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Você pode criar o projeto de **duas maneiras**: pela **interface do Visual Studio** (mais visual, recomendado para iniciantes) ou pelo **terminal** (mais rápido, recomendado quando você já dominar). Escolha a que preferir — o resultado é o mesmo.
 
 ---
 
-### 🅰️ Opção A — Pelo Visual Studio (recomendado para iniciantes)
+### 15.4.1 🅰️ Opção A — Pelo Visual Studio (recomendado para iniciantes)
 
 #### Passo 1 — Abrir o Visual Studio e criar projeto
 
@@ -416,7 +488,7 @@ Se aparecer a tela do Swagger UI, está tudo certo. Pare a execução com **Shif
 
 ---
 
-### 🅱️ Opção B — Pelo terminal (CLI)
+### 15.4.2 🅱️ Opção B — Pelo terminal (CLI)
 
 Mais rápido, ideal depois que você já estiver acostumado:
 
@@ -475,7 +547,7 @@ Com isso, o documento OpenAPI fica em `/openapi/v1.json` e a interface interativ
 
 ---
 
-### 🛠️ Criando pastas no Visual Studio
+### 15.4.3 🛠️ Criando pastas no Visual Studio
 
 Para criar as pastas que vamos usar (`Models`, `Controllers`, `Services`, etc.):
 
@@ -496,7 +568,7 @@ Para criar **classes** dentro de uma pasta:
 
 
 
-### Estrutura final que vamos construir
+### 15.4.4 Estrutura final que vamos construir
 
 ```
 Movies.API/
@@ -519,7 +591,9 @@ Movies.API/
 
 ---
 
-## ✅ Passo 1 — `Controllers/HealthCheck.cs`
+## 15.4.1 ✅ Passo 1 — `Controllers/HealthCheck.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > **O primeiro arquivo do projeto deve ser o HealthCheck.** Antes de qualquer Model, Service ou Controller de negócio, criamos um endpoint **simples e independente** que prova que a aplicação está de pé. Se este endpoint não responder, nada mais vai funcionar — então melhor descobrir agora.
 
@@ -546,7 +620,7 @@ public class HealthCheck : ControllerBase
 |---|---|---|
 | GET | `/api/HealthCheck` | `200 OK` `"The API is working!"` |
 
-### 🧪 Teste **agora**, antes de continuar
+### 15.4.1.1 🧪 Teste **agora**, antes de continuar
 
 1. Rode com **F5** (Visual Studio) ou `dotnet run` (CLI).
 2. Abra `https://localhost:PORTA/swagger`.
@@ -559,7 +633,9 @@ Funcionou? Pare a execução (**Shift+F5** ou Ctrl+C) e siga para o Passo 2.
 
 ---
 
-## ✅ Passo 2 — `Models/Movie.cs`
+## 15.4.2 ✅ Passo 2 — `Models/Movie.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > Models são apenas representações de dados — não dependem de nada além da própria linguagem.
 
@@ -588,7 +664,9 @@ public class Movie
 
 ---
 
-## ✅ Passo 3 — `Models/User.cs`
+## 15.4.3 ✅ Passo 3 — `Models/User.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 namespace Movies.API.Models;
@@ -613,7 +691,9 @@ public class User
 
 ---
 
-## ✅ Passo 4 — `Models/Login.cs`
+## 15.4.4 ✅ Passo 4 — `Models/Login.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 namespace Movies.API.Models;
@@ -629,7 +709,9 @@ public class Login
 
 ---
 
-## ✅ Passo 5 — `Request/Movies/MovieCreateRequest.cs`
+## 15.4.5 ✅ Passo 5 — `Request/Movies/MovieCreateRequest.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > **DTOs (Request)** existem para separar o que **entra pela API** do que vai para o **banco**.
 
@@ -646,7 +728,9 @@ public class MovieCreateRequest
 
 ---
 
-## ✅ Passo 6 — `Request/Movies/MovieUpdateRequest.cs`
+## 15.4.6 ✅ Passo 6 — `Request/Movies/MovieUpdateRequest.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 namespace Movies.API.Request.Movies;
@@ -663,7 +747,9 @@ public class MovieUpdateRequest
 
 ---
 
-## ✅ Passo 7 — `Request/Users/UserCreateRequest.cs`
+## 15.4.7 ✅ Passo 7 — `Request/Users/UserCreateRequest.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 namespace Movies.API.Request.Users;
@@ -677,7 +763,9 @@ public class UserCreateRequest
 
 ---
 
-## ✅ Passo 8 — `Request/Users/UserUpdateRequest.cs`
+## 15.4.8 ✅ Passo 8 — `Request/Users/UserUpdateRequest.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 namespace Movies.API.Request.Users;
@@ -691,7 +779,9 @@ public class UserUpdateRequest
 
 ---
 
-## ✅ Passo 9 — `Request/Authentication/AuthRequest.cs`
+## 15.4.9 ✅ Passo 9 — `Request/Authentication/AuthRequest.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 namespace Movies.API.Request.Login;   // ← namespace é "Login", não "Authentication"!
@@ -707,7 +797,9 @@ public class AuthRequest
 
 ---
 
-## ✅ Passo 10 — `Encrypt/PasswordEncryptor.cs`
+## 15.4.10 ✅ Passo 10 — `Encrypt/PasswordEncryptor.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > **Criptografa senhas com SHA-256 + Base64.** Sempre antes de salvar, sempre antes de comparar.
 
@@ -742,7 +834,9 @@ public static class PasswordEncryptor
 
 ---
 
-## ✅ Passo 11 — `Authentication/JwtSettings.cs`
+## 15.4.11 ✅ Passo 11 — `Authentication/JwtSettings.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > POCO que **espelha** a seção `JwtSettings` do `appsettings.json`.
 
@@ -765,7 +859,9 @@ public class JwtSettings
 
 ---
 
-## ✅ Passo 12 — `appsettings.json`
+## 15.4.12 ✅ Passo 12 — `appsettings.json`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > Configurações da aplicação. **Estrutura precisa bater** com `JwtSettings`.
 
@@ -794,7 +890,9 @@ public class JwtSettings
 
 ---
 
-## ✅ Passo 13 — `Mappings/MovieMap.cs`
+## 15.4.13 ✅ Passo 13 — `Mappings/MovieMap.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > Diz ao EF Core **como mapear** `Movie` para a tabela `movies`.
 
@@ -830,7 +928,9 @@ public class MovieMap : IEntityTypeConfiguration<Movie>
 
 ---
 
-## ✅ Passo 14 — `Mappings/UserMap.cs`
+## 15.4.14 ✅ Passo 14 — `Mappings/UserMap.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
@@ -861,7 +961,9 @@ public class UserMap : IEntityTypeConfiguration<User>
 
 ---
 
-## ✅ Passo 15 — `Authentication/JwtAuthManager.cs`
+## 15.4.15 ✅ Passo 15 — `Authentication/JwtAuthManager.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > Gera o JWT assinado quando o login dá certo.
 
@@ -915,7 +1017,9 @@ public static class JwtAuthManager
 
 ---
 
-## ✅ Passo 16 — `DatabaseContext/DataContext.cs`
+## 15.4.16 ✅ Passo 16 — `DatabaseContext/DataContext.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > O **coração da persistência**. Conecta a aplicação ao PostgreSQL.
 
@@ -952,7 +1056,9 @@ public class DataContext : DbContext
 
 ---
 
-## ✅ Passo 17 — Migrations
+## 15.4.17 ✅ Passo 17 — Migrations
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > Agora que `DataContext` + Mappings + Models existem, podemos gerar a migration.
 
@@ -970,7 +1076,9 @@ Verifique no **pgAdmin**: as tabelas `movies` e `users` devem aparecer no banco 
 
 ---
 
-## ✅ Passo 18 — `Interfaces/Repository/IRepositoryMovie.cs`
+## 15.4.18 ✅ Passo 18 — `Interfaces/Repository/IRepositoryMovie.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > **Contrato** que o `MovieService` vai implementar.
 
@@ -992,7 +1100,9 @@ public interface IRepositoryMovie
 
 ---
 
-## ✅ Passo 19 — `Interfaces/Repository/IRepositoryUser.cs`
+## 15.4.19 ✅ Passo 19 — `Interfaces/Repository/IRepositoryUser.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 using Movies.API.Models;
@@ -1012,7 +1122,9 @@ public interface IRepositoryUser
 
 ---
 
-## ✅ Passo 20 — `Services/MovieService.cs`
+## 15.4.20 ✅ Passo 20 — `Services/MovieService.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > Implementa o contrato e fala com o banco via `DataContext`.
 
@@ -1121,7 +1233,9 @@ public class MovieService : IRepositoryMovie
 
 ---
 
-## ✅ Passo 21 — `Services/UserService.cs`
+## 15.4.21 ✅ Passo 21 — `Services/UserService.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > A **diferença chave** em relação ao `MovieService`: senha é **encriptada** antes de salvar.
 
@@ -1226,7 +1340,9 @@ public class UserService : IRepositoryUser
 
 ---
 
-## ✅ Passo 22 — `Controllers/MovieController.cs`
+## 15.4.22 ✅ Passo 22 — `Controllers/MovieController.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
@@ -1279,7 +1395,9 @@ public class MovieController : ControllerBase
 
 ---
 
-## ✅ Passo 23 — `Controllers/LoginController.cs`
+## 15.4.23 ✅ Passo 23 — `Controllers/LoginController.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
@@ -1317,7 +1435,9 @@ public class LoginController : ControllerBase
 
 ---
 
-## ✅ Passo 24 — `Controllers/UserController.cs`
+## 15.4.24 ✅ Passo 24 — `Controllers/UserController.cs`
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > 🔒 **Todo o controller é protegido por `[Authorize]`** — exige token JWT válido.
 
@@ -1370,7 +1490,9 @@ public class UserController : ControllerBase
 
 ---
 
-## ✅ Passo 25 — `Program.cs` (POR ÚLTIMO)
+## 15.4.25 ✅ Passo 25 — `Program.cs` (POR ÚLTIMO)
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 > **Depende de TUDO acima.** Por isso é o último.
 
@@ -1483,6 +1605,8 @@ Neste `Program.cs`, o documento OpenAPI é exposto em `/openapi/v1.json`. A tela
 
 ## 15.5 Rodando a aplicação
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```bash
 dotnet run
 ```
@@ -1493,11 +1617,13 @@ Acesse: <https://localhost:PORTA/swagger>
 
 ## 15.6 Testando o fluxo completo
 
-### Etapa 1 — Verifique o HealthCheck
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
+### 15.6.1 Etapa 1 — Verifique o HealthCheck
 
 `GET /api/HealthCheck` → deve responder `"The API is working!"`.
 
-### Etapa 2 — Crie um filme (público)
+### 15.6.2 Etapa 2 — Crie um filme (público)
 
 `POST /api/Movie`:
 ```json
@@ -1510,7 +1636,7 @@ Acesse: <https://localhost:PORTA/swagger>
 
 `GET /api/Movie/get-all` → você verá o filme.
 
-### Etapa 3 — Crie um usuário (problema do "ovo e galinha")
+### 15.6.3 Etapa 3 — Crie um usuário (problema do "ovo e galinha")
 
 `POST /api/User` exige autenticação. Mas você ainda não tem usuários para fazer login!
 
@@ -1524,7 +1650,7 @@ VALUES ('admin', 'pmWkWSBCL51Bfkhn79xPuKBKHz//H6B+mY6G9/eieuM=');
 
 > Em projetos reais, costuma-se **liberar temporariamente** o `POST /api/User` (com `[AllowAnonymous]`) ou criar um endpoint de **seed** público para o primeiro usuário.
 
-### Etapa 4 — Faça login
+### 15.6.4 Etapa 4 — Faça login
 
 `POST /api/Login`:
 ```json
@@ -1536,7 +1662,7 @@ Resposta:
 Login successfull! Jwt: eyJhbGciOiJIUzI1NiIs...
 ```
 
-### Etapa 5 — Use o token
+### 15.6.5 Etapa 5 — Use o token
 
 1. No Swagger UI, clique em **🔒 Authorize** no topo.
 2. Cole somente o token: `eyJhbGciOiJIUzI1NiIs...` (sem a palavra `Bearer`).
@@ -1547,6 +1673,8 @@ Sem o token: `401 Unauthorized`. Com token expirado/inválido: também `401`.
 ---
 
 ## 15.7 Resumo da ordem de criação (cola rápida)
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 | # | Arquivo | Depende de |
 |---|---|---|
@@ -1580,6 +1708,8 @@ Sem o token: `401 Unauthorized`. Com token expirado/inválido: também `401`.
 
 ## 15.8 Mapa de dependências (visual)
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```
 Models ──► Mappings ──► DataContext ──► Migrations
    │                          │
@@ -1598,6 +1728,8 @@ PasswordEncryptor ────────────────────�
 
 ## 15.9 Erros comuns e soluções
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 | Erro | Causa provável | Solução |
 |---|---|---|
 | `Connection refused` ao iniciar | PostgreSQL não está rodando | Inicie o serviço |
@@ -1611,6 +1743,8 @@ PasswordEncryptor ────────────────────�
 ---
 
 ## 15.10 Próximos passos
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Você acabou de construir uma API profissional. Daqui em diante, evolua-a:
 
@@ -1627,6 +1761,8 @@ Você acabou de construir uma API profissional. Daqui em diante, evolua-a:
 
 ## 15.11 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - Construímos uma API completa do zero ao funcional.
 - Seguimos a **ordem de criação por dependência** — Controllers e `Program.cs` por último.
 - Aplicamos **EF Core + PostgreSQL**, **JWT + OpenAPI + Swagger UI** e **camadas (Model, Mapping, Repository, Service, Controller)**.
@@ -1634,7 +1770,9 @@ Você acabou de construir uma API profissional. Daqui em diante, evolua-a:
 
 ---
 
-## 🎓 Parabéns!
+## 15.11.1 🎓 Parabéns!
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Você concluiu a apostila. Saiu do **zero absoluto** e chegou a uma **API profissional, autenticada, com banco de dados real e documentação interativa**.
 
@@ -1642,8 +1780,12 @@ Daqui pra frente: **construa, erre, conserte, repita**. É assim que se vira pro
 
 ---
 
-⬅️ **Voltar ao [Sumário](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/00-Index.md)**
+⬅️ **Voltar ao [Sumário](00-Index.md)**
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](14-Autenticacao-JWT.md) · [📚 Índice](00-Index.md) · Fim ➡
+> <br>Anterior: _Capítulo 14 — Autenticação com JWT_

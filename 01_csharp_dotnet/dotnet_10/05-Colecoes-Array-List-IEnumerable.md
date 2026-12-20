@@ -1,10 +1,58 @@
 # Capítulo 5 — Coleções: Arrays, List e IEnumerable
 
+> 🧭 **Navegação:** [⬅ Anterior](04-Metodos-e-Modularizacao.md) · [📚 Índice](00-Index.md) · [Próximo ➡](06-Orientacao-a-Objetos.md)
+> <br>Anterior: _Capítulo 4 — Métodos e Modularização_
+> <br>Próximo: _Capítulo 6 — Orientação a Objetos (Completo)_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [5.1 O problema que coleções resolvem](#51-o-problema-que-coleções-resolvem)
+- [5.2 Arrays](#52-arrays)
+  - [5.2.1 Declarando um array](#521-declarando-um-array)
+  - [5.2.2 Acessando elementos](#522-acessando-elementos)
+  - [5.2.3 Percorrendo um array](#523-percorrendo-um-array)
+  - [5.2.4 Limitação dos arrays](#524-limitação-dos-arrays)
+- [5.3 `List<T>` — a coleção mais usada](#53-listt--a-coleção-mais-usada)
+  - [5.3.1 Criando uma List](#531-criando-uma-list)
+  - [5.3.2 Adicionando, removendo e acessando](#532-adicionando-removendo-e-acessando)
+  - [5.3.3 Métodos úteis de List](#533-métodos-úteis-de-list)
+  - [5.3.4 Percorrendo](#534-percorrendo)
+  - [5.3.5 List é o "padrão"](#535-list-é-o-padrão)
+- [5.4 `IEnumerable<T>`](#54-ienumerablet)
+  - [5.4.1 O que é IEnumerable?](#541-o-que-é-ienumerable)
+  - [5.4.2 Por que isso importa?](#542-por-que-isso-importa)
+  - [5.4.3 O que IEnumerable **não** te dá](#543-o-que-ienumerable-não-te-dá)
+- [5.5 Diferença entre `List<T>` e `IEnumerable<T>`](#55-diferença-entre-listt-e-ienumerablet)
+  - [5.5.1 A grande sacada: lazy evaluation](#551-a-grande-sacada-lazy-evaluation)
+  - [5.5.2 Quando usar cada um](#552-quando-usar-cada-um)
+  - [5.5.3 Boa prática para parâmetros e retornos](#553-boa-prática-para-parâmetros-e-retornos)
+- [5.6 Outras coleções importantes](#56-outras-coleções-importantes)
+  - [5.6.1 Exemplo de Dictionary](#561-exemplo-de-dictionary)
+- [5.7 LINQ — consultar, filtrar e transformar coleções](#57-linq--consultar-filtrar-e-transformar-coleções)
+  - [5.7.1 Preparação](#571-preparação)
+  - [5.7.2 Primeiro exemplo: filtrar com `Where`](#572-primeiro-exemplo-filtrar-com-where)
+  - [5.7.3 Quando a consulta realmente acontece: `IEnumerable` e `ToList()`](#573-quando-a-consulta-realmente-acontece-ienumerable-e-tolist)
+  - [5.7.4 Transformar dados com `Select`](#574-transformar-dados-com-select)
+  - [5.7.5 Encadeando operações: uma etapa depois da outra](#575-encadeando-operações-uma-etapa-depois-da-outra)
+  - [5.7.6 Métodos LINQ mais úteis no começo](#576-métodos-linq-mais-úteis-no-começo)
+  - [5.7.7 Calcular não é filtrar](#577-calcular-não-é-filtrar)
+  - [5.7.8 Programa completo: relatório simples de notas](#578-programa-completo-relatório-simples-de-notas)
+  - [5.7.9 Cuidados importantes](#579-cuidados-importantes)
+  - [5.7.10 Exercite antes de seguir](#5710-exercite-antes-de-seguir)
+- [5.8 Programa de exemplo](#58-programa-de-exemplo)
+- [5.9 Resumo do capítulo](#59-resumo-do-capítulo)
+- [5.10 Exercícios](#510-exercícios)
+
+
 > Quase todo programa real precisa lidar com **vários itens ao mesmo tempo**: lista de usuários, produtos, mensagens. As **coleções** são para isso.
 
 ---
 
 ## 5.1 O problema que coleções resolvem
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Imagine que você tem **5 alunos** e quer guardar o nome de cada um. Sem coleções:
 
@@ -24,9 +72,11 @@ A solução: usar uma **coleção** — uma única variável que guarda **vário
 
 ## 5.2 Arrays
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Um **array** é a coleção mais simples e antiga. Tem **tamanho fixo** definido na criação.
 
-### Declarando um array
+### 5.2.1 Declarando um array
 
 ```csharp
 // Tamanho fixo, valores padrão (0 para int)
@@ -39,7 +89,7 @@ string[] nomes = { "Maria", "João", "Ana" };
 string[] nomes2 = new string[] { "Maria", "João", "Ana" };
 ```
 
-### Acessando elementos
+### 5.2.2 Acessando elementos
 
 Os arrays são **indexados a partir de 0**:
 
@@ -57,7 +107,7 @@ Console.WriteLine(nomes.Length); // 3
 
 > **Cuidado**: acessar `nomes[3]` quando só há 3 elementos (índices 0, 1, 2) gera o erro `IndexOutOfRangeException`.
 
-### Percorrendo um array
+### 5.2.3 Percorrendo um array
 
 ```csharp
 // Com for
@@ -73,7 +123,7 @@ foreach (string nome in nomes)
 }
 ```
 
-### Limitação dos arrays
+### 5.2.4 Limitação dos arrays
 
 - **Tamanho fixo**: você não pode adicionar nem remover itens depois.
 - Para "adicionar" um item, você teria que criar um array novo, maior, e copiar os antigos.
@@ -84,9 +134,11 @@ Por isso, na prática, **quase sempre usamos `List<T>`**.
 
 ## 5.3 `List<T>` — a coleção mais usada
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 `List<T>` é uma lista **dinâmica** (cresce e diminui sozinha). O `<T>` significa "tipo genérico" — você define que tipo a lista vai guardar.
 
-### Criando uma List
+### 5.3.1 Criando uma List
 
 ```csharp
 using System.Collections.Generic; // necessário no .NET tradicional
@@ -100,7 +152,7 @@ List<int> numeros = new List<int> { 1, 2, 3, 4, 5 };
 List<int> numeros2 = [1, 2, 3, 4, 5];
 ```
 
-### Adicionando, removendo e acessando
+### 5.3.2 Adicionando, removendo e acessando
 
 ```csharp
 List<string> alunos = new List<string>();
@@ -118,7 +170,7 @@ alunos.Insert(0, "Carlos");       // insere na posição 0
 alunos.Clear();                   // remove todos
 ```
 
-### Métodos úteis de List
+### 5.3.3 Métodos úteis de List
 
 ```csharp
 List<int> numeros = new List<int> { 5, 2, 8, 1, 9, 3 };
@@ -130,7 +182,7 @@ numeros.Reverse();     // inverte
 numeros.Count;         // 6
 ```
 
-### Percorrendo
+### 5.3.4 Percorrendo
 
 ```csharp
 foreach (int numero in numeros)
@@ -139,7 +191,7 @@ foreach (int numero in numeros)
 }
 ```
 
-### List é o "padrão"
+### 5.3.5 List é o "padrão"
 
 > **Regra prática:** se você não tem um motivo específico para usar outra coleção, **use `List<T>`**. É flexível, intuitiva e atende 90% dos casos.
 
@@ -147,15 +199,17 @@ foreach (int numero in numeros)
 
 ## 5.4 `IEnumerable<T>`
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Aqui chegamos a um conceito **crucial** que muitos iniciantes não entendem direito. Vamos com calma.
 
-### O que é IEnumerable?
+### 5.4.1 O que é IEnumerable?
 
 `IEnumerable<T>` é uma **interface** (vamos detalhar interfaces no Cap. 8). Por enquanto, pense nela como um **contrato mínimo**:
 
 > "Eu sou algo que você pode **percorrer com `foreach`** — e só isso."
 
-### Por que isso importa?
+### 5.4.2 Por que isso importa?
 
 `IEnumerable<T>` é o **denominador comum** de todas as coleções em C#. Tanto `T[]` quanto `List<T>`, `HashSet<T>`, `Dictionary<T,U>.Values` etc. **são** `IEnumerable<T>`.
 
@@ -167,7 +221,7 @@ IEnumerable<int> a = array; // funciona
 IEnumerable<int> b = lista; // funciona
 ```
 
-### O que IEnumerable **não** te dá
+### 5.4.3 O que IEnumerable **não** te dá
 
 Comparado com `List<T>`, `IEnumerable<T>` **não** tem:
 
@@ -181,6 +235,8 @@ Você só pode **iterar** com `foreach` e usar métodos do **LINQ** (`Where`, `S
 
 ## 5.5 Diferença entre `List<T>` e `IEnumerable<T>`
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 | Característica              | `List<T>`               | `IEnumerable<T>`                           |
 | --------------------------- | ----------------------- | ------------------------------------------ |
 | Pode adicionar/remover?     | ✅ Sim                   | ❌ Não                                      |
@@ -189,7 +245,7 @@ Você só pode **iterar** com `foreach` e usar métodos do **LINQ** (`Where`, `S
 | Carrega tudo na memória?    | ✅ Sim                   | ⚠️ Pode ser **lazy** (carrega sob demanda) |
 | Para que serve?             | Manipular dados         | **Apenas ler / iterar**                    |
 
-### A grande sacada: lazy evaluation
+### 5.5.1 A grande sacada: lazy evaluation
 
 `IEnumerable<T>` pode ser **preguiçoso** ("lazy"). O conteúdo só é gerado **na hora em que você itera**.
 
@@ -207,7 +263,7 @@ foreach (int n in numeros.Take(5))
 
 Se isso fosse uma `List<int>`, você estouraria a memória.
 
-### Quando usar cada um
+### 5.5.2 Quando usar cada um
 
 #### Use `List<T>` quando:
 
@@ -223,7 +279,7 @@ Se isso fosse uma `List<int>`, você estouraria a memória.
 - Trabalha com **streams de dados** ou **consultas LINQ** (banco de dados).
 - Quer permitir **lazy evaluation**.
 
-### Boa prática para parâmetros e retornos
+### 5.5.3 Boa prática para parâmetros e retornos
 
 ```csharp
 // ❌ Limita demais quem pode chamar
@@ -239,6 +295,8 @@ public static void Imprimir(IEnumerable<string> nomes) { ... }
 
 ## 5.6 Outras coleções importantes
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Citando rapidamente — você vai encontrar pela frente:
 
 | Coleção | Para que serve |
@@ -248,7 +306,7 @@ Citando rapidamente — você vai encontrar pela frente:
 | `Queue<T>` | Fila (FIFO — primeiro a entrar, primeiro a sair). |
 | `Stack<T>` | Pilha (LIFO — último a entrar, primeiro a sair). |
 
-### Exemplo de Dictionary
+### 5.6.1 Exemplo de Dictionary
 
 ```csharp
 Dictionary<string, int> idades = new Dictionary<string, int>();
@@ -272,6 +330,8 @@ foreach (KeyValuePair<string, int> par in idades)
 
 ## 5.7 LINQ — consultar, filtrar e transformar coleções
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 **LINQ** significa *Language Integrated Query* (*consulta integrada à linguagem*). Na prática, é um conjunto de ferramentas do C# para fazer perguntas a uma coleção:
 
 - “quais números são pares?”;
@@ -286,7 +346,7 @@ LINQ **não é outra coleção** e não substitui `List<T>`. A `List<T>` guarda 
 > Pense sempre em três partes: **fonte dos dados** -> **operação LINQ** -> **resultado**.  
 > Exemplo: `numeros` -> `Where(...)` -> “somente os pares”.
 
-### Preparação
+### 5.7.1 Preparação
 
 Os métodos de LINQ ficam no namespace `System.Linq`:
 
@@ -298,7 +358,7 @@ using System.Linq;
 
 Nos exemplos deste capítulo será usada a **sintaxe de métodos**, porque ela deixa claro qual operação está sendo aplicada em cada etapa.
 
-### Primeiro exemplo: filtrar com `Where`
+### 5.7.2 Primeiro exemplo: filtrar com `Where`
 
 ```csharp
 List<int> numeros = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
@@ -328,7 +388,7 @@ Portanto, `numero => numero % 2 == 0` quer dizer: **“para cada número, manten
 > [!important] `Where` não altera a lista original
 > Depois de criar `pares`, a lista `numeros` ainda contém todos os números de `1` a `10`. `Where` cria uma **consulta de leitura**, não remove os ímpares da lista.
 
-### Quando a consulta realmente acontece: `IEnumerable` e `ToList()`
+### 5.7.3 Quando a consulta realmente acontece: `IEnumerable` e `ToList()`
 
 O resultado de `Where`, `Select`, `OrderBy` e vários outros métodos costuma ser um `IEnumerable<T>`. Isso significa que a consulta pode esperar até o momento em que você a percorre.
 
@@ -361,7 +421,7 @@ Console.WriteLine(string.Join(", ", paresFixos));
 
 Use `ToList()` quando precisar, por exemplo, acessar por índice, adicionar/remover itens no resultado ou garantir que a consulta seja feita uma única vez naquele momento.
 
-### Transformar dados com `Select`
+### 5.7.4 Transformar dados com `Select`
 
 Enquanto `Where` decide **quais itens ficam**, `Select` decide **como cada item será transformado**.
 
@@ -383,7 +443,7 @@ Console.WriteLine(string.Join(" | ", mensagens));
 | `Where` | “Quais itens devem ficar?” | `Where(n => n > 5)` |
 | `Select` | “Em que cada item deve se transformar?” | `Select(n => n * 2)` |
 
-### Encadeando operações: uma etapa depois da outra
+### 5.7.5 Encadeando operações: uma etapa depois da outra
 
 As operações LINQ podem ser encadeadas. Leia de cima para baixo: primeiro filtra, depois ordena, depois limita e por último transforma.
 
@@ -404,7 +464,7 @@ Console.WriteLine(string.Join(", ", tresMaioresParesAoQuadrado));
 > [!tip] Como ler um encadeamento
 > Comece pela coleção antes do primeiro ponto. Depois acompanhe cada linha: **filtre** -> **ordene** -> **pegue uma parte** -> **transforme** -> **guarde**, se necessário.
 
-### Métodos LINQ mais úteis no começo
+### 5.7.6 Métodos LINQ mais úteis no começo
 
 | Método | O que faz | Exemplo | Resultado |
 |---|---|---|---|
@@ -421,7 +481,7 @@ Console.WriteLine(string.Join(", ", tresMaioresParesAoQuadrado));
 | `FirstOrDefault` | Pega o primeiro item ou o valor padrão se não houver. | `numeros.FirstOrDefault(n => n > 50)` | `0` para `int` quando não encontra. |
 | `ToList` | Executa e guarda o resultado em uma `List<T>`. | `consulta.ToList()` | Uma lista independente. |
 
-### Calcular não é filtrar
+### 5.7.7 Calcular não é filtrar
 
 Métodos como `Where` e `Select` devolvem uma sequência de itens. Métodos como `Count`, `Sum` e `Average` devolvem **um único valor** e precisam percorrer a consulta para calculá-lo.
 
@@ -439,7 +499,7 @@ Console.WriteLine($"Maior nota: {maiorNota}");           // 10
 Console.WriteLine($"Existe nota 10? {existeNotaDez}");   // True
 ```
 
-### Programa completo: relatório simples de notas
+### 5.7.8 Programa completo: relatório simples de notas
 
 Este exemplo junta filtro, ordenação, cálculo e verificação. Ele pode ser copiado para um projeto Console.
 
@@ -480,7 +540,7 @@ Existe nota 10? True
 Primeira nota 10 encontrada: 10
 ```
 
-### Cuidados importantes
+### 5.7.9 Cuidados importantes
 
 1. **`Where` não retorna uma `List<T>` automaticamente.** Se precisar usar `Add`, `Remove` ou índice no resultado, termine com `ToList()`.
 2. **`First()` pode lançar erro** quando não encontra nenhum item. Para começar com mais segurança, prefira `FirstOrDefault()` e confira o valor devolvido. Para `int`, o padrão é `0`; se `0` também puder ser um resultado válido, use `Any(...)` para saber se o item realmente existe.
@@ -488,7 +548,7 @@ Primeira nota 10 encontrada: 10
 4. **LINQ não é obrigatório em todo `foreach`.** Se você precisa alterar cada item, guardar várias decisões ou o laço fica mais claro, `foreach` continua sendo uma excelente escolha.
 5. **Dê nomes claros às variáveis da expressão lambda.** `nota => nota >= 6` ensina mais do que `n => n >= 6` quando você ainda está aprendendo.
 
-### Exercite antes de seguir
+### 5.7.10 Exercite antes de seguir
 
 1. Crie uma lista com os números de `1` a `20` e use `Where` para mostrar apenas os múltiplos de `3`.
 2. Use `Select` para criar outra sequência com o quadrado de cada número de `1` a `10`.
@@ -499,6 +559,8 @@ Primeira nota 10 encontrada: 10
 ---
 
 ## 5.8 Programa de exemplo
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 List<string> tarefas = new List<string>();
@@ -546,6 +608,8 @@ while (true)
 
 ## 5.9 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - **Array** é tamanho fixo, simples e rápido.
 - **`List<T>`** é dinâmica, é a mais usada no dia-a-dia.
 - **`IEnumerable<T>`** é o "contrato mínimo" — só permite percorrer.
@@ -556,6 +620,8 @@ while (true)
 
 ## 5.10 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie uma `List<int>` com os números de 1 a 20 e imprima apenas os pares.
 2. Faça um programa que peça nomes ao usuário até ele digitar "fim", e depois liste todos.
 3. Crie um método `IEnumerable<int> Numeros()` que retorne os 10 primeiros números pares (use `yield return` se quiser desafio).
@@ -564,7 +630,13 @@ while (true)
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 6 — Orientação a Objetos (Completo)](3-Apostilas/backend/01_csharp_dotnet/dotnet_10/06-Orientacao-a-Objetos.md))
+➡️ **Próximo capítulo:**[Capítulo 6 — Orientação a Objetos (Completo)](06-Orientacao-a-Objetos.md)
 
 ---
 [[1-index|Voltar para o index]]
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](04-Metodos-e-Modularizacao.md) · [📚 Índice](00-Index.md) · [Próximo ➡](06-Orientacao-a-Objetos.md)
+> <br>Anterior: _Capítulo 4 — Métodos e Modularização_
+> <br>Próximo: _Capítulo 6 — Orientação a Objetos (Completo)_

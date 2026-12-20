@@ -1,10 +1,42 @@
 ﻿# Capítulo 7 — Modificadores de Acesso e `static`
 
+> 🧭 **Navegação:** [⬅ Anterior](06-Orientacao-a-Objetos.md) · [📚 Índice](00-Index.md) · [Próximo ➡](08-Interfaces-e-Classes-Abstratas.md)
+> <br>Anterior: _Capítulo 6 — Orientação a Objetos (Completo)_
+> <br>Próximo: _Capítulo 8 — Interfaces e Classes Abstratas_
+
+## Sumário do capítulo
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [7.1 Modificadores de acesso — visão geral](#71-modificadores-de-acesso--visão-geral)
+- [7.2 `public` — visível em qualquer lugar](#72-public--visível-em-qualquer-lugar)
+- [7.3 `private` — visível só dentro da classe](#73-private--visível-só-dentro-da-classe)
+- [7.4 `internal` — visível só no mesmo projeto](#74-internal--visível-só-no-mesmo-projeto)
+  - [7.4.1 Quando usar?](#741-quando-usar)
+- [7.5 `protected` — só na classe e nas filhas](#75-protected--só-na-classe-e-nas-filhas)
+- [7.6 Comparativo prático](#76-comparativo-prático)
+- [7.7 Boas práticas de visibilidade](#77-boas-práticas-de-visibilidade)
+- [7.8 `static` — pertence à classe, não ao objeto](#78-static--pertence-à-classe-não-ao-objeto)
+  - [7.8.1 O conceito-chave](#781-o-conceito-chave)
+  - [7.8.2 Exemplo prático](#782-exemplo-prático)
+  - [7.8.3 Atributos estáticos compartilham valor](#783-atributos-estáticos-compartilham-valor)
+- [7.9 Classes `static`](#79-classes-static)
+  - [7.9.1 Regras das classes `static`](#791-regras-das-classes-static)
+  - [7.9.2 Quando usar uma classe `static`?](#792-quando-usar-uma-classe-static)
+  - [7.9.3 Cuidados com `static`](#793-cuidados-com-static)
+- [7.10 `static` em métodos individuais](#710-static-em-métodos-individuais)
+- [7.11 `const` vs `static readonly`](#711-const-vs-static-readonly)
+- [7.12 Resumo do capítulo](#712-resumo-do-capítulo)
+- [7.13 Exercícios](#713-exercícios)
+
+
 > Quem pode ver o quê? Quem precisa de instância? Este capítulo responde essas perguntas que **todo iniciante tem** ao começar OO em C#.
 
 ---
 
 ## 7.1 Modificadores de acesso — visão geral
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Modificadores de acesso são **palavras-chave** que controlam **quem pode ver e usar** classes, atributos e métodos.
 
@@ -24,6 +56,8 @@ Os **4 primeiros** são os que você usa 99% do tempo.
 ---
 
 ## 7.2 `public` — visível em qualquer lugar
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 public class Usuario
@@ -51,6 +85,8 @@ u.Saudar();
 
 ## 7.3 `private` — visível só dentro da classe
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```csharp
 public class ContaBancaria
 {
@@ -77,6 +113,8 @@ ContaBancaria c = new ContaBancaria();
 
 ## 7.4 `internal` — visível só no mesmo projeto
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```csharp
 internal class HelperDeCalculo
 {
@@ -86,7 +124,7 @@ internal class HelperDeCalculo
 
 `internal` é o **default** para classes em C# se você não especificar nada.
 
-### Quando usar?
+### 7.4.1 Quando usar?
 
 Quando a classe é um **detalhe de implementação interno do seu projeto** e você **não quer** que outros projetos (que dependam do seu) vejam.
 
@@ -95,6 +133,8 @@ Exemplo: você está fazendo uma biblioteca. `public` = parte da API. `internal`
 ---
 
 ## 7.5 `protected` — só na classe e nas filhas
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 ```csharp
 public class Animal
@@ -127,6 +167,8 @@ Cachorro rex = new Cachorro();
 
 ## 7.6 Comparativo prático
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 ```csharp
 public class Exemplo
 {
@@ -149,6 +191,8 @@ public class Exemplo
 
 ## 7.7 Boas práticas de visibilidade
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. **Comece sempre o mais restritivo possível.** Vá abrindo só quando precisar.
 2. **Atributos: quase sempre `private`.** Exponha por propriedades.
 3. **Métodos auxiliares internos: `private`.**
@@ -159,9 +203,11 @@ public class Exemplo
 
 ## 7.8 `static` — pertence à classe, não ao objeto
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 `static` é um modificador que muda fundamentalmente o comportamento de uma classe ou membro.
 
-### O conceito-chave
+### 7.8.1 O conceito-chave
 
 > **`static` significa que o membro pertence à CLASSE, não a um OBJETO.**
 
@@ -173,7 +219,7 @@ Com `static`:
 - Você usa **direto pela classe**, sem `new`.
 - Existe **uma única cópia** compartilhada.
 
-### Exemplo prático
+### 7.8.2 Exemplo prático
 
 ```csharp
 public class Calculadora
@@ -203,7 +249,7 @@ Calculadora c = new Calculadora();   // precisa criar objeto
 double resultado = c.Somar(3, 5);
 ```
 
-### Atributos estáticos compartilham valor
+### 7.8.3 Atributos estáticos compartilham valor
 
 ```csharp
 public class Contador
@@ -223,6 +269,8 @@ Console.WriteLine(Contador.Total); // 3
 
 ## 7.9 Classes `static`
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Você pode marcar a **classe inteira** como `static`:
 
 ```csharp
@@ -233,7 +281,7 @@ public static class Utilidades
 }
 ```
 
-### Regras das classes `static`
+### 7.9.1 Regras das classes `static`
 
 > **Pontos de ouro do user (memorize):**
 > - Uma classe `static` **não precisa ser instanciada** porque já fica **carregada em nível de classe**.
@@ -249,7 +297,7 @@ public static class Utilidades
 
 Você **não pode** criar `new Utilidades()`. A classe é "estática" — só serve para guardar funções e dados globais.
 
-### Quando usar uma classe `static`?
+### 7.9.2 Quando usar uma classe `static`?
 
 - Para **utilitários puros** (funções que só dependem de seus parâmetros).
 - Para **constantes globais**.
@@ -257,7 +305,7 @@ Você **não pode** criar `new Utilidades()`. A classe é "estática" — só se
 
 > Exemplo do .NET: a classe `Math` (`Math.Sqrt(9)`, `Math.Max(a, b)`) é `static`. Faz sentido — não há um "objeto Math".
 
-### Cuidados com `static`
+### 7.9.3 Cuidados com `static`
 
 - **Estado estático mutável é perigoso**: como é compartilhado, pode causar bugs em código concorrente.
 - **Difícil de testar**: não dá para "trocar" um método estático em testes.
@@ -268,6 +316,8 @@ Você **não pode** criar `new Utilidades()`. A classe é "estática" — só se
 ---
 
 ## 7.10 `static` em métodos individuais
+
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
 
 Você pode ter métodos `static` dentro de uma classe **normal**:
 
@@ -297,6 +347,8 @@ Métodos estáticos **não conseguem acessar** atributos/métodos de instância 
 
 ## 7.11 `const` vs `static readonly`
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 Duas formas de declarar valores que não mudam:
 
 ```csharp
@@ -317,6 +369,8 @@ public class Configuracao
 
 ## 7.12 Resumo do capítulo
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 - `public`: visível em todo lugar.
 - `private`: só dentro da classe.
 - `internal`: só dentro do projeto/assembly.
@@ -329,6 +383,8 @@ public class Configuracao
 
 ## 7.13 Exercícios
 
+[⬆ Voltar ao sumário](#sumário-do-capítulo)
+
 1. Crie uma classe `MatematicaUtil` (estática) com métodos `Quadrado`, `Cubo` e `Fatorial`.
 2. Crie uma classe `Usuario` com `Senha` privada e métodos públicos `DefinirSenha` e `ValidarSenha`.
 3. Crie uma classe `Animal` com atributo `protected` `Especie`. Mostre que uma classe filha consegue acessar, mas código externo não.
@@ -337,8 +393,13 @@ public class Configuracao
 
 ---
 
-➡️ **Próximo capítulo:**[Capítulo 8 — Interfaces e Classes Abstratas](3-Apostilas/backend/01_csharp_dotnet/dotnet_8/08-Interfaces-e-Classes-Abstratas.md))
+➡️ **Próximo capítulo:**[Capítulo 8 — Interfaces e Classes Abstratas](08-Interfaces-e-Classes-Abstratas.md)
 
 ---
 [[1-index|Voltar para o index]]
 
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](06-Orientacao-a-Objetos.md) · [📚 Índice](00-Index.md) · [Próximo ➡](08-Interfaces-e-Classes-Abstratas.md)
+> <br>Anterior: _Capítulo 6 — Orientação a Objetos (Completo)_
+> <br>Próximo: _Capítulo 8 — Interfaces e Classes Abstratas_

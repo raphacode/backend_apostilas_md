@@ -1,6 +1,28 @@
-# Backup seguro e restauração no PostgreSQL
+# 2.4 Backup seguro e restauração no PostgreSQL
 
-## Objetivos da aula
+> 🧭 **Navegação:** [⬅ Anterior](03-QUERY-TOOL-SEGURANCA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../03-MODELAGEM/01-MODELAGEM-RELACIONAL.md)
+> <br>Anterior: _2.3 Query Tool e segurança_
+> <br>Próximo: _3.1 Modelagem relacional_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [2.4.1 Objetivos da aula](#241-objetivos-da-aula)
+- [2.4.2 O que é backup?](#242-o-que-é-backup)
+- [2.4.3 Antes de começar](#243-antes-de-começar)
+- [2.4.4 Formatos de backup](#244-formatos-de-backup)
+- [2.4.5 Criando um backup no pgAdmin](#245-criando-um-backup-no-pgadmin)
+- [2.4.6 Criando o backup pelo terminal](#246-criando-o-backup-pelo-terminal)
+- [2.4.7 Restaurando com segurança](#247-restaurando-com-segurança)
+- [2.4.8 Como conferir a restauração](#248-como-conferir-a-restauração)
+- [2.4.9 Checklist final](#249-checklist-final)
+- [2.4.10 Exercício prático](#2410-exercício-prático)
+
+
+## 2.4.1 Objetivos da aula
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Ao final desta aula, você conseguirá:
 
@@ -13,7 +35,9 @@ Ao final desta aula, você conseguirá:
 > [!important] Regra de segurança
 > Faça os testes em um banco de estudo. Antes de restaurar, apagar ou substituir qualquer dado, confirme o nome do banco conectado e mantenha uma cópia do backup original.
 
-## 1. O que é backup?
+## 2.4.2 O que é backup?
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Backup é uma cópia dos dados que pode ser usada para recuperar o banco depois de um erro, uma exclusão acidental, uma falha no computador ou uma alteração que não deveria ter sido feita.
 
@@ -25,7 +49,9 @@ Exemplo de nome de arquivo:
 loja_2026-10-27.backup
 ```
 
-## 2. Antes de começar
+## 2.4.3 Antes de começar
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Confira estes itens:
 
@@ -37,7 +63,9 @@ Confira estes itens:
 
 No pgAdmin, observe o nome da conexão no topo da Query Tool. Uma aba pode continuar ligada a outro banco mesmo que você clique em um nome diferente na árvore lateral.
 
-## 3. Formatos de backup
+## 2.4.4 Formatos de backup
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 ### Custom (`.backup`)
 
@@ -67,7 +95,9 @@ Exemplo:
 loja_2026-10-27.sql
 ```
 
-## 4. Criando um backup no pgAdmin
+## 2.4.5 Criando um backup no pgAdmin
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 ### Conferir pelo Query Tool antes do backup
 
@@ -104,7 +134,9 @@ Anote o resultado. Ele será comparado depois da restauração.
 > [!tip] Boa prática
 > Não use nomes genéricos como `backup.backup`. Um nome com banco e data evita confusão quando houver várias cópias.
 
-## 5. Criando o backup pelo terminal
+## 2.4.6 Criando o backup pelo terminal
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 O PostgreSQL também oferece comandos para backup. No terminal, o comando `pg_dump` cria a cópia do banco.
 
@@ -132,7 +164,9 @@ No formato `Plain`, `-F p` produz um arquivo SQL legível.
 > [!warning] Atenção
 > Os comandos de terminal devem apontar para o banco e para a pasta corretos. Leia o comando inteiro antes de executá-lo.
 
-## 6. Restaurando com segurança
+## 2.4.7 Restaurando com segurança
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Nunca use a primeira restauração para substituir o banco que você quer preservar. Crie um banco de teste para conferir o backup.
 
@@ -173,7 +207,9 @@ Para um arquivo SQL no formato `Plain`:
 psql -U postgres -d loja_restaurada_teste -f "C:\backups\loja_2026-10-27.sql"
 ```
 
-## 7. Como conferir a restauração
+## 2.4.8 Como conferir a restauração
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 Depois de restaurar, abra a Query Tool conectada ao banco de teste e confira as tabelas:
 
@@ -193,7 +229,9 @@ FROM clientes;
 
 Compare o resultado com o banco original. Se as tabelas e as quantidades esperadas aparecerem, a restauração funcionou.
 
-## 8. Checklist final
+## 2.4.9 Checklist final
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 - [ ] Confirmei o nome do banco antes do backup.
 - [ ] Salvei o arquivo com nome e data claros.
@@ -202,7 +240,9 @@ Compare o resultado com o banco original. Se as tabelas e as quantidades esperad
 - [ ] Restaurei sem substituir o banco original.
 - [ ] Conferi tabelas e dados no banco restaurado.
 
-## Exercício prático
+## 2.4.10 Exercício prático
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 1. Escolha um banco de teste usado nas aulas.
 2. Gere um backup no formato `Custom`.
@@ -217,3 +257,9 @@ Compare o resultado com o banco original. Se as tabelas e as quantidades esperad
 
 > [!success] Resultado esperado
 > Você terá uma cópia restaurada em um banco de teste e conseguirá provar, com uma consulta, que os dados foram recuperados.
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](03-QUERY-TOOL-SEGURANCA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](../03-MODELAGEM/01-MODELAGEM-RELACIONAL.md)
+> <br>Anterior: _2.3 Query Tool e segurança_
+> <br>Próximo: _3.1 Modelagem relacional_

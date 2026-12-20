@@ -1,6 +1,20 @@
-# Criar o database e as tabelas da Padaria
+# 8.2 Criar o database e as tabelas da Padaria
 
-## Database
+> 🧭 **Navegação:** [⬅ Anterior](01-MODELAGEM-PADARIA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](03-POPULAR-PADARIA.md)
+> <br>Anterior: _8.1 Modelagem da Padaria_
+> <br>Próximo: _8.3 Popular a Padaria_
+
+## Sumário desta aula
+
+_Clique em qualquer item para ir direto à seção. Em cada seção há um link “Voltar ao sumário”._
+
+- [8.2.1 Database](#821-database)
+- [8.2.2 Tabelas](#822-tabelas)
+
+
+## 8.2.1 Database
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 ```sql
 CREATE DATABASE padaria;
 ```
@@ -11,7 +25,9 @@ Conecte o Query Tool ao banco `padaria` e confirme:
 SELECT current_database();
 ```
 
-## Tabelas
+## 8.2.2 Tabelas
+
+[⬆ Voltar ao sumário](#sumário-desta-aula)
 
 ```sql
 CREATE TABLE clientes (
@@ -116,3 +132,9 @@ CREATE TABLE produto_fornecedor (
     )
 );
 ```
+
+---
+
+> 🧭 **Navegação:** [⬅ Anterior](01-MODELAGEM-PADARIA.md) · [📚 Índice](../INDICE.md) · [Próximo ➡](03-POPULAR-PADARIA.md)
+> <br>Anterior: _8.1 Modelagem da Padaria_
+> <br>Próximo: _8.3 Popular a Padaria_
